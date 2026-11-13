@@ -4,7 +4,7 @@ import { RichText } from '../ui/RichText'
 
 export function ControllerPositioning() {
   return (
-    <section id="why" className="section bg-paper">
+    <section id="why" className="section section-paper">
       <div className="container-page">
         <SectionHeading
           title="Why I Am Well-Suited to Serve as Controller of Examinations"
@@ -15,7 +15,7 @@ export function ControllerPositioning() {
           {positioning.map((item, index) => (
             <article
               key={item.title}
-              className={`rounded-[6px] border border-blush-line bg-blush px-5 py-5 transition-colors duration-200 hover:border-crimson/40 ${
+              className={`surface-card px-5 py-5 ${
                 index >= 4 ? 'lg:col-span-2' : ''
               }`}
             >

@@ -11,8 +11,8 @@ export function Footer() {
         <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr_1fr]">
           <div>
             <a href="#home" className="inline-flex items-center gap-2.5 text-white">
-              <span className="grid size-9 place-items-center rounded-[7px] bg-crimson text-[0.95rem] font-semibold text-white">
-                N
+              <span className="grid size-9 place-items-center rounded-[8px] bg-[linear-gradient(150deg,#e8303f_0%,#c41426_100%)] text-[0.82rem] font-semibold text-white shadow-[0_6px_14px_-8px_rgba(182,17,34,0.7)]">
+                SKN
               </span>
               <span className="text-[0.98rem] font-semibold tracking-[-0.01em]">
                 {profile.name}

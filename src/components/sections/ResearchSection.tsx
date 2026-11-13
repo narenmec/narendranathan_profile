@@ -6,7 +6,7 @@ export function ResearchStatistics() {
     <div className="mt-[95px] grid grid-cols-2 gap-y-9 lg:grid-cols-4">
       {researchStats.map((stat) => (
         <div key={stat.label} className="px-2 pt-[7px] text-center">
-          <p className="text-[3.086rem] font-semibold leading-none tracking-[-0.03em] text-body">
+          <p className="stat-value">
             {stat.value}
           </p>
           <p className="mt-[19px] text-[1.23rem] font-semibold leading-[1.25] text-body">
@@ -30,7 +30,7 @@ export function GrantsSection() {
         {grants.map((grant) => (
           <article
             key={grant.title}
-            className="rounded-r-[6px] border border-l-[8px] border-blush-line border-l-crimson bg-paper px-[17px] py-[17px] transition-colors duration-200 hover:border-crimson/50 hover:border-l-crimson"
+            className="surface-card surface-card-accent px-[19px] py-[18px]"
           >
             <h3 className="text-[1.23rem] font-semibold leading-[1.3] text-body">
               {grant.title}
@@ -54,7 +54,7 @@ export function PublicationsSection() {
       <div className="mt-[38px] grid gap-x-16 gap-y-8 pb-1.5 lg:grid-cols-2">
         {publications.map((group) => (
           <div key={group.category}>
-            <h3 className="text-[1.23rem] font-semibold leading-[1.25] text-body">
+            <h3 className="accent-heading text-[1.23rem] font-semibold leading-[1.25] text-body">
               {group.category}
             </h3>
             <ul className="mt-[14px] list-disc space-y-[5px] pl-5 text-[0.9375rem] font-light leading-[1.6] text-body marker:text-body">
@@ -71,7 +71,7 @@ export function PublicationsSection() {
 
 export function ResearchSection() {
   return (
-    <section id="research" className="section bg-paper">
+    <section id="research" className="section section-paper">
       <div className="container-page">
         <SectionHeading title="Research Impact & Publications" />
         <ResearchStatistics />

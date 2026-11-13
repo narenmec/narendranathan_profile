@@ -115,7 +115,7 @@ export function EducationCards() {
         {education.map((item) => (
           <article
             key={item.degree}
-            className="rounded-[6px] border border-blush-line bg-blush px-4 py-[18px] transition-colors duration-200 hover:border-crimson/40"
+            className="surface-card px-5 py-[18px]"
           >
             <h3 className="text-[1.23rem] font-semibold leading-[1.3] text-body">
               {item.degree}
@@ -135,7 +135,7 @@ export function EducationCards() {
 
 export function CareerSection() {
   return (
-    <section id="journey" className="section bg-white">
+    <section id="journey" className="section section-white">
       <div className="container-page">
         <SectionHeading title="Professional Journey & Academic Excellence" />
         <CareerTimeline />

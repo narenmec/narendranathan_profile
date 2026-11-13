@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone, Sparkles } from 'lucide-react'
+import { Linkedin, Mail, MapPin, Phone, Sparkles } from 'lucide-react'
 import { profile } from '../../data/profile'
 
 export function ContactSection() {
@@ -7,6 +7,10 @@ export function ContactSection() {
       id="contact"
       className="relative overflow-hidden bg-navy py-20 text-white sm:py-24"
     >
+      <div
+        className="pointer-events-none absolute inset-0 dot-grid opacity-40"
+        aria-hidden="true"
+      />
       <div
         className="pointer-events-none absolute -left-32 top-0 size-[420px] rounded-full bg-crimson/20 blur-[120px]"
         aria-hidden="true"
@@ -50,9 +54,9 @@ export function ContactSection() {
           <div className="grid gap-3 self-center">
             <a
               href={`mailto:${profile.email}`}
-              className="group flex items-center gap-4 rounded-[6px] border border-white/10 bg-white/[0.04] px-5 py-4 transition-colors hover:border-blush/40 hover:bg-white/[0.07]"
+              className="group flex items-center gap-4 rounded-[12px] border border-white/10 bg-white/[0.05] px-5 py-4 shadow-[0_10px_30px_-24px_rgba(0,0,0,0.9)] transition-all duration-200 hover:-translate-y-0.5 hover:border-blush/40 hover:bg-white/[0.08]"
             >
-              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-crimson/20 text-blush">
+              <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-crimson/20 text-blush ring-1 ring-white/10">
                 <Mail size={18} aria-hidden="true" />
               </span>
               <span className="min-w-0">
@@ -67,9 +71,9 @@ export function ContactSection() {
 
             <a
               href={`tel:${profile.phoneHref}`}
-              className="group flex items-center gap-4 rounded-[6px] border border-white/10 bg-white/[0.04] px-5 py-4 transition-colors hover:border-blush/40 hover:bg-white/[0.07]"
+              className="group flex items-center gap-4 rounded-[12px] border border-white/10 bg-white/[0.05] px-5 py-4 shadow-[0_10px_30px_-24px_rgba(0,0,0,0.9)] transition-all duration-200 hover:-translate-y-0.5 hover:border-blush/40 hover:bg-white/[0.08]"
             >
-              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-crimson/20 text-blush">
+              <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-crimson/20 text-blush ring-1 ring-white/10">
                 <Phone size={18} aria-hidden="true" />
               </span>
               <span>
@@ -82,8 +86,28 @@ export function ContactSection() {
               </span>
             </a>
 
-            <div className="flex items-center gap-4 rounded-[6px] border border-white/10 bg-white/[0.04] px-5 py-4">
-              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-crimson/20 text-blush">
+            <a
+              href="https://www.linkedin.com/in/drnarendranathansk/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View Dr. Narendranathan S K on LinkedIn (opens in a new tab)"
+              className="group flex items-center gap-4 rounded-[12px] border border-white/10 bg-white/[0.05] px-5 py-4 shadow-[0_10px_30px_-24px_rgba(0,0,0,0.9)] transition-all duration-200 hover:-translate-y-0.5 hover:border-blush/40 hover:bg-white/[0.08]"
+            >
+              <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-crimson/20 text-blush ring-1 ring-white/10">
+                <Linkedin size={18} aria-hidden="true" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[0.72rem] uppercase tracking-[0.14em] text-white/50">
+                  LinkedIn
+                </span>
+                <span className="mt-0.5 block break-words text-[0.9375rem] font-medium text-white">
+                  linkedin.com/<wbr />in/<wbr />drnarendranathansk
+                </span>
+              </span>
+            </a>
+
+            <div className="flex items-center gap-4 rounded-[12px] border border-white/10 bg-white/[0.05] px-5 py-4 shadow-[0_10px_30px_-24px_rgba(0,0,0,0.9)]">
+              <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-crimson/20 text-blush ring-1 ring-white/10">
                 <MapPin size={18} aria-hidden="true" />
               </span>
               <span>

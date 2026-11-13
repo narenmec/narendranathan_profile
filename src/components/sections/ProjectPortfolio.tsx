@@ -30,7 +30,7 @@ const icons: Record<string, LucideIcon> = {
 
 export function ProjectPortfolio() {
   return (
-    <section id="projects" className="section bg-white">
+    <section id="projects" className="section section-ivory">
       <div className="container-page">
         <SectionHeading title="Innovative Web Applications & Projects" />
 
@@ -46,9 +46,9 @@ export function ProjectPortfolio() {
             const Icon = icons[project.icon] ?? ShieldCheck
 
             return (
-              <article key={project.title} className="group flex min-w-0 gap-4">
-                <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-[5px] bg-blush text-crimson transition-transform duration-200 group-hover:-translate-y-0.5">
-                  <Icon size={21} strokeWidth={1.6} aria-hidden="true" />
+              <article key={project.title} className="icon-tile-hover group flex min-w-0 gap-4">
+                <span className="icon-tile mt-0.5">
+                  <Icon size={20} strokeWidth={1.6} aria-hidden="true" />
                 </span>
 
                 <div className="min-w-0">

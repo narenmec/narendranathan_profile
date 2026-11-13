@@ -73,3 +73,27 @@ DELIVERABLE STATUS: COMPLETE ✅
     - All 15 sections present in exact requested order with original content
 
 PROJECT CLOSED: 2026-11-12
+6. PREMIUM VISUAL UPGRADE
+   - Layered ambient radial background + translucent section tints (no flat sections)
+   - Reusable surface-card system: warm off-white gradient, 12px radius, low-opacity border, ambient shadow, 3px hover lift
+   - Refined icon tiles (soft + solid crimson), gradient stat metrics, accent headings
+   - Premium buttons, timeline badges, stage blocks and award cards
+   - Hero portrait ambient glow + ring; contact dot-grid decoration
+   - Build passes; QA at 1440/1366/768/390/360 with no horizontal overflow
+   - Unused bg-texture.png removed
+
+7. RESUME DOWNLOAD
+   - Added Download Resume button in hero (navy, download icon, responsive)
+   - Generated A4 PDF that flows naturally across 3 pages: public/Dr_Narendranathan_SK_Resume.pdf
+   - PDF source: resume/resume.html (Navy/White/Grey, Arial, ATS-safe ASCII text)
+   - Portrait embedded in the PDF header (866 x 1236 source image)
+   - Page footers and numbering generated with CSS @page margin boxes
+   - Verified download via headless Chrome: filename and 290,932-byte PDF
+   - PDF contains all 12 requested sections with intact sections
+
+8. CONTACT SECTION - LINKEDIN
+   - Added LinkedIn profile card between Phone and Location
+   - URL: https://www.linkedin.com/in/drnarendranathansk/ (target=_blank, rel=noopener noreferrer)
+   - Card order: Email -> Phone -> LinkedIn -> Location
+   - URL wraps cleanly at slashes on narrow screens; no horizontal overflow at 1440 or 360
+   - Build passes; desktop and mobile contact section verified

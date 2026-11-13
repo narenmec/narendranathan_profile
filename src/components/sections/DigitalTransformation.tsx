@@ -7,7 +7,7 @@ const heights = [87, 111, 111, 135]
 
 export function DigitalTransformation() {
   return (
-    <section id="digital" className="section bg-white">
+    <section id="digital" className="section section-white">
       <div className="container-page">
         <SectionHeading title="Digital Transformation" />
 
@@ -31,10 +31,10 @@ export function DigitalTransformation() {
               className="stage-row flex items-center gap-6 border-b border-rule"
             >
               <div
-                className="stage-block flex shrink-0 items-center justify-center rounded-[6px] border border-blush-line bg-blush transition-colors duration-200 hover:border-crimson/40"
+                className="stage-block flex shrink-0 items-center justify-center"
                 style={{ width: `${widths[index]}%`, minHeight: heights[index] }}
               >
-                <span className="text-[1.23rem] font-semibold text-body">
+                <span className="text-[1.23rem] font-semibold text-crimson">
                   {stage.number}
                 </span>
               </div>

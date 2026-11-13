@@ -1,8 +1,9 @@
+import { Download } from 'lucide-react'
 import { profile } from '../../data/profile'
 
 export function HeroSection() {
   return (
-    <section id="home" className="bg-white pb-8 pt-[112px]">
+    <section id="home" className="section-white pb-8 pt-[112px]">
       <div className="hero-shell">
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_clamp(300px,30vw,433px)] lg:gap-0">
           <div className="min-w-0 lg:pr-[60px]">
@@ -31,6 +32,14 @@ export function HeroSection() {
             <div className="hero-enter hero-enter-delay-3 mt-6 flex flex-wrap gap-2">
               <a href="#contact" className="btn btn-primary">
                 Contact Me
+              </a>
+              <a
+                href="/Dr_Narendranathan_SK_Resume.pdf"
+                download="Dr_Narendranathan_SK_Resume.pdf"
+                className="btn btn-navy"
+              >
+                <Download size={16} strokeWidth={1.9} aria-hidden="true" />
+                Download Resume
               </a>
               <a href={`tel:${profile.phoneHref}`} className="btn btn-outline">
                 Call Now
@@ -67,14 +76,22 @@ export function HeroSection() {
             </dl>
           </div>
 
-          <div className="mx-auto w-full max-w-[433px] min-w-0 lg:mx-0">
+          <div className="relative mx-auto w-full max-w-[350px] min-w-0 lg:ml-auto lg:mr-0">
+            <div
+              className="pointer-events-none absolute -inset-6 rounded-[24px] bg-[radial-gradient(closest-side,rgba(218,27,46,0.14),transparent_100%)] blur-2xl"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute -bottom-5 -right-5 size-32 rounded-full bg-[radial-gradient(closest-side,rgba(249,210,214,0.7),transparent_100%)] blur-xl"
+              aria-hidden="true"
+            />
             <img
               src={profile.portrait}
               alt={`Portrait of ${profile.name}`}
               width={866}
               height={1236}
               fetchPriority="high"
-              className="aspect-[433/618] w-full rounded-[6px] object-cover object-top"
+              className="relative aspect-[433/618] w-full rounded-[10px] object-cover object-top shadow-[0_28px_60px_-32px_rgba(97,25,37,0.5)] ring-1 ring-white/70"
             />
           </div>
         </div>

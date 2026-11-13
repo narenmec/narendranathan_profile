@@ -5,7 +5,7 @@ export function ProfessionalSummary() {
   const { summary } = profile
 
   return (
-    <section id="summary" className="section bg-paper">
+    <section id="summary" className="section section-paper">
       <div className="container-page">
         <SectionHeading title={summary.title} />
 

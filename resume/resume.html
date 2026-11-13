@@ -1,0 +1,808 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="author" content="Dr. Narendranathan S K" />
+<meta name="description" content="Curriculum vitae of Dr. Narendranathan S K - Controller of Examinations, academic leader, and digital transformation specialist." />
+<title>Dr. Narendranathan S K - Resume</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 15mm 18mm;
+
+    @bottom-left {
+      content: "Dr. Narendranathan S K  |  Curriculum Vitae";
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 7pt;
+      color: #7a8796;
+    }
+
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 7pt;
+      color: #7a8796;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #26323f;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9pt;
+    line-height: 1.4;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .resume {
+    width: 100%;
+    max-width: 210mm;
+    margin: 0 auto;
+    background: #ffffff;
+  }
+
+  @media screen {
+    body { background: #e9edf2; padding: 14mm 0; }
+    .resume {
+      padding: 15mm;
+      box-shadow: 0 12px 40px rgba(11, 26, 46, 0.16);
+    }
+  }
+
+  @media print {
+    body { background: #ffffff; }
+    .resume { max-width: none; padding: 0; box-shadow: none; }
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead {
+    display: grid;
+    grid-template-columns: 30mm 1fr;
+    align-items: center;
+    gap: 0 6mm;
+    margin: 0 0 7mm;
+    padding: 7mm 8mm 6mm;
+    background: #0b1a2e;
+    color: #ffffff;
+    border-bottom: 1.2mm solid #1f3a5f;
+    break-inside: avoid;
+  }
+
+  .mast-photo {
+    grid-column: 1;
+    grid-row: 1;
+    width: 30mm;
+    height: 37mm;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 2mm;
+    border: 0.7mm solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 3mm 7mm rgba(0, 0, 0, 0.28);
+  }
+
+  .mast-body {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .eyebrow {
+    margin: 0 0 1.6mm;
+    font-size: 7pt;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #a9bcd2;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 25pt;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    color: #ffffff;
+  }
+
+  .role {
+    margin: 2.4mm 0 0;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #dbe4ee;
+  }
+
+  .quals {
+    margin: 1.5mm 0 0;
+    font-size: 8.8pt;
+    color: #a9bcd2;
+  }
+
+  .mast-contact {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.8mm 6mm;
+    margin-top: 4.2mm;
+    padding-top: 3mm;
+    border-top: 0.5pt solid rgba(255, 255, 255, 0.16);
+    font-size: 8.2pt;
+    line-height: 1.5;
+    color: #e6edf5;
+  }
+
+  .mast-contact p {
+    display: flex;
+    align-items: baseline;
+    gap: 1.8mm;
+    margin: 0;
+  }
+
+  .mast-contact span {
+    font-size: 6.6pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #8fa6bf;
+  }
+
+  /* ---------- Sections ---------- */
+  section { margin-top: 5.5mm; }
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 2.2mm;
+    margin: 0 0 2.4mm;
+    padding-bottom: 1.3mm;
+    border-bottom: 0.6pt solid #d3dae3;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #0b1a2e;
+    break-after: avoid;
+  }
+
+  h2::before {
+    content: "";
+    display: inline-block;
+    width: 3mm;
+    height: 3mm;
+    background: #1f3a5f;
+  }
+
+  p { margin: 0; }
+
+  .lede {
+    font-size: 9.2pt;
+    line-height: 1.48;
+    color: #35465a;
+  }
+
+  ul {
+    margin: 1.2mm 0 0;
+    padding-left: 4.6mm;
+  }
+
+  li { margin: 0 0 0.75mm; }
+  li::marker { color: #1f3a5f; }
+
+  strong { color: #0b1a2e; }
+
+  /* ---------- Career summary ---------- */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2mm 8mm;
+  }
+
+  .summary-grid li { font-size: 8.8pt; break-inside: avoid; }
+
+  /* ---------- Experience ---------- */
+  .job {
+    margin-bottom: 3.2mm;
+    break-inside: avoid;
+  }
+
+  .job:last-child { margin-bottom: 0; }
+
+  .job-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 5mm;
+  }
+
+  .job-title {
+    font-size: 10.2pt;
+    font-weight: 700;
+    color: #0b1a2e;
+    line-height: 1.2;
+  }
+
+  .job-date {
+    flex: none;
+    font-size: 8.2pt;
+    font-weight: 700;
+    color: #1f3a5f;
+    white-space: nowrap;
+  }
+
+  .job-org {
+    margin-top: 0.5mm;
+    font-size: 8.9pt;
+    font-weight: 700;
+    color: #4b5a6b;
+  }
+
+  .job ul { margin-top: 1.2mm; }
+  .job li { font-size: 8.7pt; }
+
+  /* ---------- Education ---------- */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3mm 8mm;
+  }
+
+  .edu { break-inside: avoid; }
+
+  .edu-degree {
+    font-size: 9.3pt;
+    font-weight: 700;
+    color: #0b1a2e;
+  }
+
+  .edu-meta {
+    font-size: 8.6pt;
+    color: #4b5a6b;
+  }
+
+  .edu-thesis {
+    margin-top: 0.6mm;
+    font-size: 8.2pt;
+    font-style: italic;
+    line-height: 1.35;
+    color: #64707e;
+  }
+
+  /* ---------- Achievements ---------- */
+  .ach-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.6mm 4.5mm;
+  }
+
+  .ach {
+    padding-left: 2.6mm;
+    border-left: 1.4pt solid #1f3a5f;
+    break-inside: avoid;
+  }
+
+  .ach strong {
+    display: block;
+    font-size: 8.9pt;
+    line-height: 1.28;
+  }
+
+  .ach span {
+    display: block;
+    margin-top: 0.4mm;
+    font-size: 8.2pt;
+    line-height: 1.32;
+    color: #4b5a6b;
+  }
+
+  /* ---------- Skills ---------- */
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.6mm;
+  }
+
+  .tag {
+    padding: 1mm 2.4mm;
+    border: 0.6pt solid #d3dae3;
+    border-radius: 1mm;
+    background: #f5f8fa;
+    font-size: 8.2pt;
+    font-weight: 700;
+    color: #26323f;
+  }
+
+  /* ---------- Research ---------- */
+  .interests {
+    font-size: 8.8pt;
+    color: #35465a;
+  }
+
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 2.6mm 0 3.2mm;
+    border: 0.6pt solid #d3dae3;
+    border-radius: 1.2mm;
+    background: #f3f6f9;
+    overflow: hidden;
+    break-inside: avoid;
+  }
+
+  .stat {
+    padding: 2.4mm 2mm 2.2mm;
+    text-align: center;
+    border-right: 0.6pt solid #d3dae3;
+  }
+
+  .stat:last-child { border-right: 0; }
+
+  .stat b {
+    display: block;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16pt;
+    font-weight: 700;
+    line-height: 1;
+    color: #0b1a2e;
+  }
+
+  .stat span {
+    display: block;
+    margin-top: 1mm;
+    font-size: 7pt;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #4b5a6b;
+  }
+
+  .pub-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2mm 8mm;
+  }
+
+  .pub-group { break-inside: avoid; }
+
+  .pub-group h3 {
+    margin: 0 0 1.2mm;
+    font-size: 8.6pt;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #1f3a5f;
+  }
+
+  .pub-group ul { margin-top: 0; }
+  .pub-group li { font-size: 8.3pt; line-height: 1.36; }
+
+  .grant {
+    margin-bottom: 2.2mm;
+    padding: 2.4mm 3mm;
+    border-left: 1.6pt solid #1f3a5f;
+    background: #f5f8fa;
+    break-inside: avoid;
+  }
+
+  .grant:last-child { margin-bottom: 0; }
+
+  .grant-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4mm;
+  }
+
+  .grant-title {
+    font-size: 9.2pt;
+    font-weight: 700;
+    color: #0b1a2e;
+  }
+
+  .grant-amount {
+    flex: none;
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #1f3a5f;
+    white-space: nowrap;
+  }
+
+  .grant p {
+    margin-top: 0.7mm;
+    font-size: 8.3pt;
+    line-height: 1.36;
+    color: #4b5a6b;
+  }
+
+  .lead-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.6mm 8mm;
+  }
+
+  .lead { break-inside: avoid; }
+
+  .lead h3 {
+    margin: 0 0 0.5mm;
+    font-size: 8.9pt;
+    font-weight: 700;
+    color: #0b1a2e;
+  }
+
+  .lead p {
+    font-size: 8.2pt;
+    line-height: 1.34;
+    color: #4b5a6b;
+  }
+
+  .proj-intro {
+    margin-bottom: 2mm;
+    font-size: 8.6pt;
+    color: #4b5a6b;
+  }
+
+  .proj-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2mm 8mm;
+  }
+
+  .proj {
+    position: relative;
+    padding-left: 3.8mm;
+    font-size: 8.2pt;
+    line-height: 1.34;
+    color: #4b5a6b;
+    break-inside: avoid;
+  }
+
+  .proj::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.3mm;
+    width: 1.6mm;
+    height: 1.6mm;
+    border-radius: 50%;
+    background: #1f3a5f;
+  }
+
+  .proj b {
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #0b1a2e;
+  }
+
+  .cert-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2mm 9mm;
+  }
+
+  .cert-grid li { font-size: 8.4pt; line-height: 1.36; break-inside: avoid; }
+
+  .award-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.6mm 5mm;
+  }
+
+  .award {
+    padding: 2.2mm 2.6mm;
+    border-top: 1.4pt solid #1f3a5f;
+    background: #f7f9fb;
+    break-inside: avoid;
+  }
+
+  .award strong {
+    display: block;
+    font-size: 8.9pt;
+    line-height: 1.28;
+  }
+
+  .award .year {
+    display: block;
+    margin-top: 0.4mm;
+    font-size: 8.2pt;
+    font-weight: 700;
+    color: #1f3a5f;
+  }
+
+  .award span.detail {
+    display: block;
+    margin-top: 0.4mm;
+    font-size: 8pt;
+    line-height: 1.32;
+    color: #4b5a6b;
+  }
+
+  /* ---------- Print helpers ---------- */
+  .keep-with-next { break-after: avoid; }
+  .keep-together { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<div class="resume">
+
+  <header class="masthead">
+    <img class="mast-photo" src="../public/narendranathan-portrait.jpg" alt="Portrait of Dr. Narendranathan S K" />
+    <div class="mast-body">
+      <p class="eyebrow">Curriculum Vitae</p>
+      <h1>Dr. Narendranathan S K</h1>
+      <p class="role">Controller of Examinations | Academic Leader | Digital Transformation Specialist</p>
+      <p class="quals">M.E., MBA, Ph.D. in Mechanical Engineering</p>
+    </div>
+    <div class="mast-contact">
+      <p><span>Email</span> sknarengopi@gmail.com</p>
+      <p><span>Phone</span> +91 7200274636</p>
+      <p><span>Location</span> Chennai, Tamil Nadu, India</p>
+    </div>
+  </header>
+
+  <section style="margin-top: 0;">
+    <h2>Professional Profile</h2>
+    <p class="lede">
+      Academic leader with over 18 years of experience in higher education and currently serving as
+      Controller of Examinations at an autonomous institution. Proven expertise in end-to-end examination
+      governance, academic process automation, Outcome-Based Education (OBE) implementation, and
+      NAAC/NBA compliance. Pioneered AI-assisted web applications that digitise examination workflows,
+      improving efficiency, accuracy, and transparency across academic operations.
+    </p>
+  </section>
+
+  <section>
+    <h2>Career Summary</h2>
+    <ul class="summary-grid">
+      <li>Progressed from Assistant Professor to Controller of Examinations across 18+ years in teaching, research, and academic administration.</li>
+      <li>Leads the complete examination lifecycle for 3,000+ students - registration, scheduling, conduct, valuation, and results.</li>
+      <li>Delivered multiple semesters with <strong>zero major examination errors</strong> while automating core institutional processes.</li>
+      <li>Research record of <strong>15 journal publications, 8 conference papers, 3 book chapters, and 3 patents</strong>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Professional Experience</h2>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-title">Controller of Examinations</div>
+        <div class="job-date">March 2024 - Present</div>
+      </div>
+      <div class="job-org">Agni College of Technology (Autonomous), Chennai</div>
+      <ul>
+        <li>Direct planning, execution, and monitoring of all examination processes, ensuring compliance with academic regulations and audit standards.</li>
+        <li>Manage the end-to-end lifecycle: student registration, examination scheduling, conduct, valuation, and result publication.</li>
+        <li>Implement digital systems, self-service portals, and automated workflows to improve accuracy, efficiency, and transparency.</li>
+        <li>Lead large-scale examination operations for 3,000+ students, sustaining zero major errors across multiple semesters.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-title">Associate Professor &amp; Head</div>
+        <div class="job-date">2020 - 2024</div>
+      </div>
+      <div class="job-org">Department of Aerospace Engineering, Agni College of Technology</div>
+      <ul>
+        <li>Led academic and administrative operations of the department.</li>
+        <li>Spearheaded curriculum development aligned with industry needs.</li>
+        <li>Guided faculty and student research initiatives.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-title">Assistant Professor</div>
+        <div class="job-date">2010 - 2020</div>
+      </div>
+      <div class="job-org">Department of Mechanical Engineering, Agni College of Technology</div>
+      <ul>
+        <li>Contributed to teaching, research, and institutional development activities.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-title">Assistant Professor</div>
+        <div class="job-date">2008 - 2010</div>
+      </div>
+      <div class="job-org">Department of Mechanical Engineering, Veltech Multitech Engineering College, Chennai</div>
+      <ul>
+        <li>Began academic career with a focus on quality education delivery.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="keep-together">
+    <h2>Educational Qualifications</h2>
+    <div class="edu-grid">
+      <div class="edu">
+        <div class="edu-degree">Ph.D. Mechanical Engineering</div>
+        <div class="edu-meta">Anna University | 2020</div>
+        <div class="edu-thesis">Thesis: Study on Appropriate Methodologies for Fuelling Compression Ignition Engine by Using Punnai Oil</div>
+      </div>
+      <div class="edu">
+        <div class="edu-degree">MBA Technology Management</div>
+        <div class="edu-meta">Anna University | 2010</div>
+        <div class="edu-thesis">College of Engineering, Guindy (Distance Mode)</div>
+      </div>
+      <div class="edu">
+        <div class="edu-degree">M.E. Energy Engineering</div>
+        <div class="edu-meta">Anna University | 2008</div>
+        <div class="edu-thesis">PSG College of Technology, Chennai</div>
+      </div>
+      <div class="edu">
+        <div class="edu-degree">B.E. Mechanical Engineering</div>
+        <div class="edu-meta">Anna University | 2006</div>
+        <div class="edu-thesis">Mailam Engineering College, Chennai</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Key Achievements</h2>
+    <div class="ach-grid">
+      <div class="ach"><strong>Zero Major Errors</strong><span>Conducted multiple semesters with zero major examination errors</span></div>
+      <div class="ach"><strong>Process Automation</strong><span>Automated core examination processes for 3,000+ students</span></div>
+      <div class="ach"><strong>Institutional Web Applications</strong><span>Developed 10+ web-based applications for academic administration</span></div>
+      <div class="ach"><strong>Reduced Manual Workload</strong><span>Significantly reduced manual effort in examination operations</span></div>
+      <div class="ach"><strong>Self-Service Portals</strong><span>Enabled student self-service for examination-related activities</span></div>
+      <div class="ach"><strong>Transparency &amp; Audit Readiness</strong><span>Strengthened transparency and audit readiness across examination systems</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Technical Expertise</h2>
+    <div class="tag-row">
+      <span class="tag">MS Office Suite (Excel, Word, PowerPoint)</span>
+      <span class="tag">G Suite (Sheets, Apps Script, Forms, Slides)</span>
+      <span class="tag">MySQL Database Management</span>
+      <span class="tag">Web Application Development</span>
+      <span class="tag">AI Tools, 3D Printing &amp; LaTeX</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Research Interests and Publications</h2>
+    <p class="interests">
+      <strong>Research interests:</strong> sustainable fuels and biodiesel; internal combustion engine performance
+      and emissions; advanced manufacturing and welding; battery thermal management; AI-enabled engineering
+      systems; outcome-based education and academic quality assurance.
+    </p>
+
+    <div class="stat-strip">
+      <div class="stat"><b>15</b><span>Journal Publications</span></div>
+      <div class="stat"><b>8</b><span>Conference Papers</span></div>
+      <div class="stat"><b>3</b><span>Book Chapters</span></div>
+      <div class="stat"><b>3</b><span>Patents</span></div>
+    </div>
+
+    <div class="pub-grid">
+      <div class="pub-group">
+        <h3>Biodiesel &amp; Engine Performance</h3>
+        <ul>
+          <li>Analyzing efficacy of punnai biodiesel-ethanol blends in nanocoated CI engines (2025)</li>
+          <li>Calophyllum inophyllum derived biofuel blends: thermal performance and engine emissions (2024)</li>
+          <li>Influence of modified operating parameters and thermal barrier coating on diesel engine performance (2023)</li>
+        </ul>
+      </div>
+      <div class="pub-group">
+        <h3>Advanced Manufacturing &amp; Systems</h3>
+        <ul>
+          <li>Machinability investigation of S32750 super duplex stainless steel (2025)</li>
+          <li>Battery thermal management system in electric vehicle application review (2024)</li>
+          <li>Temperature distribution analysis in friction stir welding of Al-Cu joints (2022)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Research Grants and Funded Projects</h2>
+    <div class="grant">
+      <div class="grant-head">
+        <div class="grant-title">AICTE-IDEA Lab (2025)</div>
+        <div class="grant-amount">Rs. 90 Lakhs</div>
+      </div>
+      <p>Grant from AICTE to establish an IDEA Lab enhancing innovation and product development among young innovators. Serving as Co-Coordinator of this initiative.</p>
+    </div>
+    <div class="grant">
+      <div class="grant-head">
+        <div class="grant-title">CSIR Seminar Grant (2023)</div>
+        <div class="grant-amount">Rs. 25,000</div>
+      </div>
+      <p>Grant from the Council of Scientific and Industrial Research (CSIR) to conduct a two-day seminar on "The Role of Artificial Intelligence in Autonomous Drones and Aircraft."</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Leadership and Administrative Responsibilities</h2>
+    <div class="lead-grid">
+      <div class="lead">
+        <h3>Institutional Leadership</h3>
+        <p>Governing Body Member and Academic Council Member at Agni College of Technology (Autonomous), contributing to strategic planning, policy formulation, and regulatory alignment.</p>
+      </div>
+      <div class="lead">
+        <h3>Curriculum Development</h3>
+        <p>Member of the Institutional Curriculum Development Committee, developing the autonomous curriculum structure and reviewing departmental curricula against required standards.</p>
+      </div>
+      <div class="lead">
+        <h3>Quality Assurance</h3>
+        <p>IQAC Internal Auditor verifying departmental documents for accuracy and compliance. NAAC Criteria 1 &amp; 5 In-Charge for Self Study Report preparation.</p>
+      </div>
+      <div class="lead">
+        <h3>Digital Transformation</h3>
+        <p>Institutional ERP Coordinator overseeing implementation, data collection, and stakeholder utilization across campus.</p>
+      </div>
+      <div class="lead">
+        <h3>Training &amp; Development</h3>
+        <p>Training Head responsible for vendor selection, course-specific programme design, syllabus development, and execution of training sessions and assessments.</p>
+      </div>
+      <div class="lead">
+        <h3>Event Management</h3>
+        <p>Organizing Chairman &amp; Secretary for Annual Day and Sports Day (2023-2025), leading planning, logistics, scheduling, and student participation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Digital Transformation Projects</h2>
+    <p class="proj-intro">Designed and implemented a connected ecosystem of 10+ institutional web applications that streamlines the examination lifecycle and academic administration.</p>
+    <div class="proj-grid">
+      <div class="proj"><b>Verification System</b> - secure authentication of academic and institutional records with role-based access.</div>
+      <div class="proj"><b>COE Exam Services</b> - student applications for photocopy, revaluation, retest, and document requests.</div>
+      <div class="proj"><b>OBE Attainment System</b> - course and programme outcome analytics for data-informed decisions.</div>
+      <div class="proj"><b>Timetable Management</b> - automated academic scheduling, conflict resolution, and resource allocation.</div>
+      <div class="proj"><b>Admission Portal</b> - end-to-end application submission, validation, and approval workflows.</div>
+      <div class="proj"><b>Exam Scheduler AI</b> - conflict-free examination timetables using constraint-based logic.</div>
+      <div class="proj"><b>Certificate Vault</b> - encrypted storage and retrieval of academic credentials.</div>
+      <div class="proj"><b>COE Management System</b> - scheduling, result processing, and secure record management.</div>
+      <div class="proj"><b>HR Management System</b> - employee data, attendance, permissions, and administrative reporting.</div>
+      <div class="proj"><b>Playschool ERP</b> - enrollment, attendance, fees, staff records, and parent communication.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Professional Certifications and Memberships</h2>
+    <ul class="cert-grid">
+      <li>Innovation Ambassador (IA) - MoE's Innovation Cell &amp; AICTE (2023)</li>
+      <li>NPTEL: Accreditation and Outcome Based Learning - Elite with Silver Badge (2023)</li>
+      <li>NPTEL: NBA Accreditation &amp; NATE - Elite (2023)</li>
+      <li>Life Member: IAENG (306985) &amp; ISTE (LM84006)</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Awards and Recognition</h2>
+    <div class="award-grid">
+      <div class="award">
+        <strong>Best Researcher Award</strong>
+        <span class="year">2023</span>
+        <span class="detail">Agni College of Technology, Chennai</span>
+      </div>
+      <div class="award">
+        <strong>Best Performance Award</strong>
+        <span class="year">2012</span>
+        <span class="detail">Agni College of Technology, Chennai</span>
+      </div>
+      <div class="award">
+        <strong>Presidential Appreciation</strong>
+        <span class="year">2002</span>
+        <span class="detail">Letter from Dr. A.P.J. Abdul Kalam, Former President of India</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>

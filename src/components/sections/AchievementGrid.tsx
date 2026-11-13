@@ -22,7 +22,7 @@ const icons: Record<string, LucideIcon> = {
 
 export function AchievementGrid() {
   return (
-    <section id="achievements" className="section bg-white !pt-14">
+    <section id="achievements" className="section section-ivory !pt-14">
       <div className="container-page">
         <SectionHeading title="Key Achievements" />
 
@@ -31,9 +31,9 @@ export function AchievementGrid() {
             const Icon = icons[item.icon] ?? CheckCheck
 
             return (
-              <div key={item.title} className="flex gap-4">
-                <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-[5px] bg-blush text-body">
-                  <Icon size={20} strokeWidth={1.6} aria-hidden="true" />
+              <div key={item.title} className="icon-tile-hover flex gap-4">
+                <span className="icon-tile mt-0.5">
+                  <Icon size={19} strokeWidth={1.6} aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
                   <h3 className="text-[1.23rem] font-semibold leading-[1.3] tracking-[-0.012em] text-body">

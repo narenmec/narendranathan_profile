@@ -35,12 +35,14 @@ export function LeadershipGrid() {
         const Icon = leadershipIcons[item.icon] ?? Landmark
 
         return (
-          <div key={item.title} className="flex gap-4">
-            <Icon
-              className="mt-0.5 size-[1.9rem] shrink-0 text-crimson"
-              strokeWidth={1.5}
-              aria-hidden="true"
-            />
+          <div key={item.title} className="icon-tile-hover flex gap-4">
+            <span className="icon-tile mt-0.5">
+              <Icon
+                size={20}
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
+            </span>
             <div className="min-w-0">
               <h3 className="text-[1.23rem] font-semibold leading-[1.25] text-body">
                 {item.title}
@@ -66,10 +68,10 @@ export function AwardsSection() {
           return (
             <article
               key={award.title}
-              className="rounded-[6px] border border-blush-line px-5 py-5 transition-colors duration-200 hover:border-crimson/50"
+              className="surface-card px-5 py-5"
             >
-              <span className="grid size-9 place-items-center rounded-full bg-crimson text-white">
-                <Icon size={18} strokeWidth={1.7} aria-hidden="true" />
+              <span className="icon-tile-solid">
+                <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
               </span>
               <h3 className="mt-3 text-[1.06rem] font-semibold leading-[1.35] text-body">
                 {award.title}
@@ -95,7 +97,7 @@ export function SkillsSection() {
       <div className="mt-6 grid gap-x-16 gap-y-9 md:grid-cols-2">
         {skills.map((group) => (
           <div key={group.title}>
-            <h3 className="text-[1.06rem] font-semibold leading-[1.4] text-body">
+            <h3 className="accent-heading text-[1.06rem] font-semibold leading-[1.4] text-body">
               {group.title}
             </h3>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-[0.9375rem] font-light leading-[1.6] text-body marker:text-body">
@@ -112,7 +114,7 @@ export function SkillsSection() {
 
 export function LeadershipSection() {
   return (
-    <section id="leadership" className="section bg-blush">
+    <section id="leadership" className="section section-blush">
       <div className="container-page">
         <SectionHeading title="Leadership Roles & Professional Excellence" />
         <LeadershipGrid />
