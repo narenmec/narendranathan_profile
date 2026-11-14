@@ -77,7 +77,7 @@ PROJECT CLOSED: 2026-11-12
    - Layered ambient radial background + translucent section tints (no flat sections)
    - Reusable surface-card system: warm off-white gradient, 12px radius, low-opacity border, ambient shadow, 3px hover lift
    - Refined icon tiles (soft + solid crimson), gradient stat metrics, accent headings
-   - Premium buttons, timeline badges, stage blocks and award cards
+   - Premium buttons, timeline badges, award cards and digital flow cards
    - Hero portrait ambient glow + ring; contact dot-grid decoration
    - Build passes; QA at 1440/1366/768/390/360 with no horizontal overflow
    - Unused bg-texture.png removed
@@ -97,3 +97,11 @@ PROJECT CLOSED: 2026-11-12
    - Card order: Email -> Phone -> LinkedIn -> Location
    - URL wraps cleanly at slashes on narrow screens; no horizontal overflow at 1440 or 360
    - Build passes; desktop and mobile contact section verified
+
+9. DIGITAL TRANSFORMATION REDESIGN
+   - Replaced staggered stage rows with a connected 4-card pipeline
+   - Card: crimson step icon, oversized 01-04 numeral, title, rich description
+   - Progress accent across card tops: 32% / 54% / 76% / 100%
+   - Arrow connectors between steps; 4-up at >=1280px, 2-up at >=768px, stacked below
+   - All 4 stage titles and descriptions preserved
+   - QA: no horizontal overflow in the section at 1440/1280/1024/768/640/390/360

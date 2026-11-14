@@ -1,9 +1,23 @@
+import {
+  ArrowRight,
+  CalendarClock,
+  ClipboardList,
+  GraduationCap,
+  ShieldCheck,
+  type LucideIcon,
+} from 'lucide-react'
 import { workflow } from '../../data/workflow'
 import { SectionHeading } from '../ui/SectionHeading'
 import { RichText } from '../ui/RichText'
 
-const widths = [12.5, 25, 37.5, 50]
-const heights = [87, 111, 111, 135]
+const stageIcons: Record<number, LucideIcon> = {
+  1: ClipboardList,
+  2: CalendarClock,
+  3: ShieldCheck,
+  4: GraduationCap,
+}
+
+const stepLabel = (step: number) => String(step).padStart(2, '0')
 
 export function DigitalTransformation() {
   return (
@@ -24,32 +38,37 @@ export function DigitalTransformation() {
           to final result publication.
         </p>
 
-        <div className="mt-7 border-t border-rule">
-          {workflow.map((stage, index) => (
-            <div
-              key={stage.number}
-              className="stage-row flex items-center gap-6 border-b border-rule"
-            >
-              <div
-                className="stage-block flex shrink-0 items-center justify-center"
-                style={{ width: `${widths[index]}%`, minHeight: heights[index] }}
-              >
-                <span className="text-[1.23rem] font-semibold text-crimson">
-                  {stage.number}
-                </span>
-              </div>
+        <ol className="mt-10 grid gap-4 md:grid-cols-2 md:gap-6 xl:grid-cols-4">
+          {workflow.map((stage) => {
+            const Icon = stageIcons[stage.number] ?? ClipboardList
 
-              <div className="min-w-0 flex-1 py-3">
-                <h4 className="text-[1.23rem] font-semibold leading-[1.3] text-body">
-                  {stage.title}
-                </h4>
-                <p className="body-text mt-1">
-                  <RichText text={stage.description} />
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
+            return (
+              <li key={stage.number} className="flow-item relative min-w-0">
+                <article className="surface-card flow-card flex h-full flex-col p-5">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="icon-tile-solid">
+                      <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
+                    </span>
+                    <span className="flow-index" aria-hidden="true">
+                      {stepLabel(stage.number)}
+                    </span>
+                  </div>
+
+                  <h4 className="mt-4 text-[1.06rem] font-semibold leading-[1.3] tracking-[-0.01em] text-body">
+                    {stage.title}
+                  </h4>
+                  <p className="mt-2 text-[0.875rem] font-light leading-[1.6] text-body">
+                    <RichText text={stage.description} />
+                  </p>
+                </article>
+
+                <span className="flow-arrow" aria-hidden="true">
+                  <ArrowRight size={13} strokeWidth={2.2} />
+                </span>
+              </li>
+            )
+          })}
+        </ol>
       </div>
     </section>
   )

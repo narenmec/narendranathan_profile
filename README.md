@@ -269,7 +269,7 @@ All section content lives in `src/data/*.ts` as TypeScript constants, keeping pr
 - **Hero image:** 866×1236 source, displayed at up to 350px wide (500px tall), responsive below 390px
 - **Timeline columns:** 443px each with 149px gap (desktop); single column on mobile
 - **Education cards:** 510×146/122px proportion maintained
-- **Digital stage widths:** 12.5% / 25% / 37.5% / 50% with heights 87/111/111/135
+- **Digital flow cards:** 4-up connected pipeline at ≥1280px, 2-up on tablet, stacked on mobile; progress accent at 32% / 54% / 76% / 100%
 - **Why cards:** 4×248px + 2×510px layout
 
 ### Premium Surface System
@@ -303,7 +303,7 @@ The page uses a warm, layered SaaS-style visual language built from reusable pri
 5. **AchievementGrid** — 6 achievement cards (Zero Major Errors, Process Automation, 10+ Web Apps, Reduced Workload, Self-Service Portals, Transparency & Readiness)
 6. **ResearchSection** — Impact & Publications stats (15 JP / 8 CP / 3 BC / 3 Patents), Grants (AICTE-IDEA LAB ₹90 Lakhs, CSIR ₹25K), Recent Key Publications (Biodiesel, Advanced Manufacturing)
 7. **LeadershipSection** — 6 professional role cards (Institutional Leadership, Curriculum Development, QA, Digital Transformation, Training & Development, Event Management) + Awards & Recognition (Best Researcher 2023, Best Performance 2012, Presidential Appreciation 2002) + Professional Skills & Expertise
-8. **DigitalTransformation** — Connected 4-stage workflow diagram (Student Exam Services → Scheduling Engine → Examination Conduct → Evaluation & Results)
+8. **DigitalTransformation** — Connected 4-stage ecosystem as a card pipeline (Student Exam Services → Scheduling Engine → Examination Conduct → Evaluation & Results) with numbered steps, icons, and arrow connectors
 9. **ProjectPortfolio** — 10 project cards in two-column layout with icons, descriptions, "View Application / View Project" links (all original URLs from reference)
 10. **WhyWellSuitied** — 6 visually distinguished cards (Precision in Examinations, Institutional Leadership, Accreditation Knowledge, Digital Systems Expertise, Large-Scale Examination Management, Distinctive Professional Blend)
 11. **ContactSection** — "Let's Connect" heading + email `mailto:sknarengopi@gmail.com`, phone `tel:+917200274636`, LinkedIn `https://www.linkedin.com/in/drnarendranathansk/`, location Chennai, Tamil Nadu, "Contact Me" / "Call Now" buttons
