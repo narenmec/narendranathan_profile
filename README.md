@@ -270,7 +270,7 @@ All section content lives in `src/data/*.ts` as TypeScript constants, keeping pr
 - **Timeline columns:** 443px each with 149px gap (desktop); single column on mobile
 - **Education cards:** 510×146/122px proportion maintained
 - **Digital flow cards:** 4-up connected pipeline at ≥1280px, 2-up on tablet, stacked on mobile; progress accent at 32% / 54% / 76% / 100%
-- **Why cards:** 4×248px + 2×510px layout
+- **Why cards:** 4×248px + 2×510px layout, blush highlight surface with crimson edge
 
 ### Premium Surface System
 

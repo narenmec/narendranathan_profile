@@ -105,3 +105,10 @@ PROJECT CLOSED: 2026-11-12
    - Arrow connectors between steps; 4-up at >=1280px, 2-up at >=768px, stacked below
    - All 4 stage titles and descriptions preserved
    - QA: no horizontal overflow in the section at 1440/1280/1024/768/640/390/360
+
+10. WHY-SECTION CARD HIGHLIGHT
+   - Added .surface-card-highlight: blush gradient surface (#fff2f4 -> #f9d6db) with crimson border
+   - Applied to all 6 "Why I Am Well-Suited..." cards
+   - Hover deepens the crimson border and shadow
+   - Cards now stand out against the pale section background at all breakpoints
+   - QA: no horizontal overflow at 1440 / 768 / 360

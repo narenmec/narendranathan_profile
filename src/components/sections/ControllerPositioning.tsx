@@ -15,7 +15,7 @@ export function ControllerPositioning() {
           {positioning.map((item, index) => (
             <article
               key={item.title}
-              className={`surface-card px-5 py-5 ${
+              className={`surface-card surface-card-highlight px-5 py-5 ${
                 index >= 4 ? 'lg:col-span-2' : ''
               }`}
             >
