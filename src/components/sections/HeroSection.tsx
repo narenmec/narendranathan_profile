@@ -5,7 +5,7 @@ export function HeroSection() {
   return (
     <section id="home" className="section-white pb-8 pt-[112px]">
       <div className="hero-shell">
-        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_clamp(300px,30vw,433px)] lg:gap-0">
+        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_clamp(280px,28vw,360px)] lg:items-stretch lg:gap-0">
           <div className="min-w-0 lg:pr-[60px]">
             <h1 className="hero-enter text-[2.5rem] font-semibold leading-[1.22] tracking-[-0.022em] text-ink max-lg:text-[2.15rem] max-sm:text-[1.85rem]">
               {profile.name}
@@ -76,7 +76,7 @@ export function HeroSection() {
             </dl>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[350px] min-w-0 lg:ml-auto lg:mr-0">
+          <div className="relative mx-auto w-full max-w-[300px] min-w-0 lg:ml-auto lg:mr-0 lg:max-w-none lg:h-full">
             <div
               className="pointer-events-none absolute -inset-6 rounded-[24px] bg-[radial-gradient(closest-side,rgba(218,27,46,0.14),transparent_100%)] blur-2xl"
               aria-hidden="true"
@@ -91,7 +91,7 @@ export function HeroSection() {
               width={866}
               height={1236}
               fetchPriority="high"
-              className="relative aspect-[433/618] w-full rounded-[10px] object-cover object-top shadow-[0_28px_60px_-32px_rgba(97,25,37,0.5)] ring-1 ring-white/70"
+              className="relative aspect-[4/5] w-full rounded-[10px] object-cover object-top shadow-[0_28px_60px_-32px_rgba(97,25,37,0.5)] ring-1 ring-white/70 lg:absolute lg:inset-0 lg:aspect-auto lg:h-full lg:w-full"
             />
           </div>
         </div>

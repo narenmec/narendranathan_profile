@@ -37,6 +37,46 @@ export const leadership = [
   },
 ] as const
 
+export const resourcePersonTalks = [
+
+  {
+    role: 'Resource Person',
+    topic: 'AI Tools for Effective Teaching and Learning',
+    event: 'Faculty Development Programme',
+    venue: 'Agni College of Technology, Chennai',
+    period: '10 Dec 2026',
+    description:
+      'Delivered practical insights into the integration of AI tools in teaching and learning, focusing on intelligent lesson planning, instructional content development, teaching workflow enhancement, and strategies for improving student engagement and learning effectiveness.',
+  },
+  {
+    role: 'Resource Person',
+    topic: 'Student Performance Assessment and Evaluation',
+    event: 'Faculty Development Programme',
+    venue: 'Agni College of Technology, Chennai',
+    period: '05 Dec 2026',
+    description:
+      'Delivered an expert session on effective student assessment and evaluation practices, covering continuous and end-semester assessment strategies, rubric-based evaluation, performance measurement, and data-driven feedback mechanisms to enhance student learning outcomes.',
+  },
+  {
+    role: 'Resource Person',
+    topic: 'AI for OBE Implementation and Effectiveness',
+    event: 'Faculty Development Programme',
+    venue: 'Vel Tech High Tech Dr RR Dr SR Engineering College, Chennai',
+    period: '07 August 2026 ',
+    description:
+      'Delivered a focused session on leveraging AI-driven approaches for effective Outcome-Based Education (OBE) implementation, emphasizing course outcome and programme outcome attainment calculations, attainment analysis, evidence-based evaluation, and continuous quality improvement in academic processes.',
+  },
+  {
+    role: 'Roundtable Speaker',
+    topic:'Leading the Future of University Assessment, Academic Integrity & Examination Excellence',
+    event:'Jeppiaar National Controllers of Examinations Leadership Conclave 2026',
+    venue: 'Jeppiaar University, Chennai',
+    period: '17 July 2026',
+    description:
+      'Contributed as an invited roundtable speaker at a pioneering national-level leadership conclave dedicated to bringing together Controllers of Examinations to deliberate on emerging trends, institutional best practices, academic integrity, and transformative approaches to university assessment and examination management.',
+  },
+] as const
+
 export const awards = [
   {
     icon: 'trophy',

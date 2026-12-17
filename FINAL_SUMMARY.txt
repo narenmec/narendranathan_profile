@@ -112,3 +112,15 @@ PROJECT CLOSED: 2026-11-12
    - Hover deepens the crimson border and shadow
    - Cards now stand out against the pale section background at all breakpoints
    - QA: no horizontal overflow at 1440 / 768 / 360
+
+11. RESOURCE PERSON - INVITED SESSIONS
+    - Added "Invited Sessions as Resource Person" subsection under Leadership on the site
+    - Three separate engagement cards (not one series), each with its own topic:
+      AI Tools for Effective Teaching and Learning
+      Student Performance Assessment and Evaluation
+      AI for OBE Implementation and Effectiveness
+    - Each card carries its own [Month Year] / [Institution / Venue] / [Event] placeholders
+    - Added matching "Invited Sessions - Resource Person" section to resume/resume.html (3 grant-style entries)
+    - Regenerated public/Dr_Narendranathan_SK_Resume.pdf and rebuilt dist
+    - Date, event and venue intentionally left as placeholders per engagement
+    - Build passes; desktop (1440) and mobile (390) leadership section verified

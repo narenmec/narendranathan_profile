@@ -217,7 +217,7 @@ The site uses Tailwind CSS v4 with a custom theme defined in `src/index.css`. De
 - **`sections/ProfessionalSummary.tsx`** — Summary paragraph + expertise bullets
 - **`sections/CareerSection.tsx`** — Two-column timeline (left: 1/3 items, right: 2/4 items); mobile stacks single file
 - **`sections/ResearchSection.tsx`** — Statistics grid (4 cols lg), grants cards, publications list; height ≈993px
-- **`sections/LeadershipSection.tsx`** — Grid of 6 professional role cards + Awards (3 cards) + Skills list
+- **`sections/LeadershipSection.tsx`** — Grid of 6 professional role cards + Invited Sessions as Resource Person (3 separate engagement cards) + Awards (3 cards) + Skills list
 - **`sections/ProjectPortfolio.tsx`** — 10 project cards in two-column layout; each has title, description, icon, "View Application" link
 - **`sections/ContactSection.tsx`** — "Let's Connect" heading + email/phone/LinkedIn/location cards and buttons
 - **`components/ui/SectionHeading.tsx`** — Reusable section title component
@@ -302,7 +302,7 @@ The page uses a warm, layered SaaS-style visual language built from reusable pri
 4. **EducationCards** — 4 qualification cards (Ph.D., MBA, M.E., B.E. all Anna University)
 5. **AchievementGrid** — 6 achievement cards (Zero Major Errors, Process Automation, 10+ Web Apps, Reduced Workload, Self-Service Portals, Transparency & Readiness)
 6. **ResearchSection** — Impact & Publications stats (15 JP / 8 CP / 3 BC / 3 Patents), Grants (AICTE-IDEA LAB ₹90 Lakhs, CSIR ₹25K), Recent Key Publications (Biodiesel, Advanced Manufacturing)
-7. **LeadershipSection** — 6 professional role cards (Institutional Leadership, Curriculum Development, QA, Digital Transformation, Training & Development, Event Management) + Awards & Recognition (Best Researcher 2023, Best Performance 2012, Presidential Appreciation 2002) + Professional Skills & Expertise
+7. **LeadershipSection** — 6 professional role cards (Institutional Leadership, Curriculum Development, QA, Digital Transformation, Training & Development, Event Management) + Invited Sessions as Resource Person (3 separate events: AI Tools for Effective Teaching & Learning, Student Performance Assessment & Evaluation, AI for OBE Implementation & Effectiveness) + Awards & Recognition (Best Researcher 2023, Best Performance 2012, Presidential Appreciation 2002) + Professional Skills & Expertise
 8. **DigitalTransformation** — Connected 4-stage ecosystem as a card pipeline (Student Exam Services → Scheduling Engine → Examination Conduct → Evaluation & Results) with numbered steps, icons, and arrow connectors
 9. **ProjectPortfolio** — 10 project cards in two-column layout with icons, descriptions, "View Application / View Project" links (all original URLs from reference)
 10. **WhyWellSuitied** — 6 visually distinguished cards (Precision in Examinations, Institutional Leadership, Accreditation Knowledge, Digital Systems Expertise, Large-Scale Examination Management, Distinctive Professional Blend)

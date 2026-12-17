@@ -6,11 +6,17 @@ import {
   Landmark,
   Medal,
   Monitor,
+  Presentation,
   Star,
   Trophy,
   type LucideIcon,
 } from 'lucide-react'
-import { awards, leadership, skills } from '../../data/leadership'
+import {
+  awards,
+  leadership,
+  resourcePersonTalks,
+  skills,
+} from '../../data/leadership'
 import { SectionHeading } from '../ui/SectionHeading'
 
 const leadershipIcons: Record<string, LucideIcon> = {
@@ -52,6 +58,45 @@ export function LeadershipGrid() {
           </div>
         )
       })}
+    </div>
+  )
+}
+
+export function ResourcePersonSection() {
+  return (
+    <div className="mt-14">
+      <SectionHeading title="Invited Academic Engagements" variant="secondary" />
+
+      <div className="mt-6 grid gap-[15px] md:grid-cols-3">
+        {resourcePersonTalks.map((talk) => (
+          <article key={talk.topic} className="surface-card px-5 py-5">
+            <div className="flex items-start justify-between gap-4">
+              <span className="icon-tile-solid">
+                <Presentation size={19} strokeWidth={1.7} aria-hidden="true" />
+              </span>
+              <p className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-crimson">
+                {talk.role}
+              </p>
+            </div>
+
+            <h3 className="mt-3 text-[1.06rem] font-semibold leading-[1.35] text-body">
+              {talk.topic}
+            </h3>
+
+            <p className="mt-2 text-[0.875rem] font-light leading-[1.5] text-muted">
+              {talk.period}
+              <span aria-hidden="true"> | </span>
+              {talk.venue}
+            </p>
+            <p className="mt-1 text-[0.875rem] font-semibold leading-[1.5] text-body">
+              {talk.event}
+            </p>
+            <p className="mt-2 text-[0.875rem] font-light leading-[1.55] text-muted">
+              {talk.description}
+            </p>
+          </article>
+        ))}
+      </div>
     </div>
   )
 }
@@ -118,6 +163,7 @@ export function LeadershipSection() {
       <div className="container-page">
         <SectionHeading title="Leadership Roles & Professional Excellence" />
         <LeadershipGrid />
+        <ResourcePersonSection />
         <AwardsSection />
         <SkillsSection />
       </div>
