@@ -124,3 +124,19 @@ PROJECT CLOSED: 2026-11-12
     - Regenerated public/Dr_Narendranathan_SK_Resume.pdf and rebuilt dist
     - Date, event and venue intentionally left as placeholders per engagement
     - Build passes; desktop (1440) and mobile (390) leadership section verified
+
+12. RESUME — INVITED ACADEMIC ENGAGEMENTS SYNC
+    - Replaced resume/resume.html "Invited Sessions - Resource Person" placeholders with real
+      details matching src/data/leadership.ts (section renamed "Invited Academic Engagements"):
+      - AI Tools for Effective Teaching and Learning | 10 December 2026 | Resource Person, FDP,
+        Agni College of Technology, Chennai
+      - Student Performance Assessment and Evaluation | 05 December 2026 | Resource Person, FDP,
+        Agni College of Technology, Chennai
+      - AI for OBE Implementation and Effectiveness | 07 August 2026 | Resource Person, FDP,
+        Vel Tech High Tech Dr. RR Dr. SR Engineering College, Chennai
+      - Leading the Future of University Assessment, Academic Integrity & Examination Excellence |
+        17 July 2026 | Roundtable Speaker, Jeppiaar National Controllers of Examinations
+        Leadership Conclave 2026, Jeppiaar University, Chennai
+    - Slightly tightened vertical spacing (section margins, h2, job/grant/talk/edu/lead/proj gaps,
+      masthead padding) to keep the resume at 3 A4 pages
+    - Regenerated public/Dr_Narendranathan_SK_Resume.pdf via headless Chrome and copied to dist/
