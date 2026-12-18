@@ -154,3 +154,5 @@ PROJECT CLOSED: 2026-11-12
     - Hero portrait alt text enriched with role and institution
     - npm run build verified: prerendered 78k chars, 0 hydration/console errors,
       robots/sitemap/og-cover served; docs updated in README.md
+    - Added Google Search Console verification file public/googlee29ab9a906171956.html
+      (served at /googlee29ab9a906171956.html)
