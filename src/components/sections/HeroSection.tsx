@@ -87,7 +87,7 @@ export function HeroSection() {
             />
             <img
               src={profile.portrait}
-              alt={`Portrait of ${profile.name}`}
+              alt={`${profile.name}, Controller of Examinations at Agni College of Technology (Autonomous), Chennai`}
               width={866}
               height={1236}
               fetchPriority="high"

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>OG Cover — Dr. Narendranathan S K</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    background: #0b1a2e;
+    color: #ffffff;
+    position: relative;
+  }
+  .glow-a {
+    position: absolute; width: 620px; height: 620px; right: -180px; top: -220px;
+    background: radial-gradient(closest-side, rgba(218, 27, 46, 0.42), transparent 72%);
+    border-radius: 50%;
+  }
+  .glow-b {
+    position: absolute; width: 560px; height: 560px; left: -200px; bottom: -300px;
+    background: radial-gradient(closest-side, rgba(249, 210, 214, 0.16), transparent 72%);
+    border-radius: 50%;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .accent-bar {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 10px;
+    background: linear-gradient(180deg, #e8303f 0%, #c41426 100%);
+  }
+  .content {
+    position: relative;
+    height: 100%;
+    padding: 64px 72px 56px 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+  }
+  .left { flex: 1; min-width: 0; }
+  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 34px; }
+  .badge {
+    width: 46px; height: 46px; border-radius: 10px;
+    background: linear-gradient(150deg, #e8303f 0%, #c41426 100%);
+    display: grid; place-items: center;
+    font-size: 16px; font-weight: 700; letter-spacing: -0.02em; color: #ffffff;
+    box-shadow: 0 10px 24px -12px rgba(232, 48, 63, 0.8), inset 0 1px 0 rgba(255,255,255,0.3);
+  }
+  .eyebrow {
+    font-size: 15px; font-weight: 600; letter-spacing: 0.24em;
+    text-transform: uppercase; color: #a9bcd2;
+  }
+  h1 {
+    font-size: 54px; line-height: 1.08; font-weight: 700;
+    letter-spacing: -0.02em; color: #ffffff; white-space: nowrap;
+  }
+  .rule { width: 76px; height: 5px; border-radius: 3px; background: #da1b2e; margin: 26px 0 24px; }
+  .role {
+    font-size: 22px; line-height: 1.45; font-weight: 600; color: #e6edf5;
+    max-width: 620px;
+  }
+  .quals { margin-top: 12px; font-size: 18px; color: #a9bcd2; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .chip {
+    padding: 8px 16px; border-radius: 999px; font-size: 15px; font-weight: 600;
+    color: #f3f7fb; background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.16);
+  }
+  .chip.accent { background: rgba(218, 27, 46, 0.22); border-color: rgba(232, 48, 63, 0.55); color: #ffd7db; }
+  .right { flex: none; width: 300px; display: flex; flex-direction: column; align-items: center; }
+  .photo-frame {
+    width: 286px; height: 330px; border-radius: 18px; overflow: hidden;
+    border: 5px solid rgba(255,255,255,0.92);
+    box-shadow: 0 34px 70px -30px rgba(0,0,0,0.75);
+    background: #13253d;
+  }
+  .photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .url {
+    margin-top: 22px; display: inline-flex; align-items: center; gap: 8px;
+    font-size: 16px; font-weight: 600; color: #dbe4ee; letter-spacing: 0.01em;
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #da1b2e; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="glow-a"></div>
+  <div class="glow-b"></div>
+  <div class="accent-bar"></div>
+  <div class="content">
+    <div class="left">
+      <div class="brand">
+        <span class="badge">SKN</span>
+        <span class="eyebrow">Official Portfolio</span>
+      </div>
+      <h1>Dr. Narendranathan S&nbsp;K</h1>
+      <div class="rule"></div>
+      <p class="role">Controller of Examinations &middot; Academic Leader<br />Digital Transformation Specialist</p>
+      <p class="quals">M.E., MBA, Ph.D. in Mechanical Engineering</p>
+      <div class="chips">
+        <span class="chip accent">18+ Years in Higher Education</span>
+        <span class="chip">Academic Process Automation</span>
+        <span class="chip">OBE &amp; NAAC/NBA</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="photo-frame">
+        <img src="../public/narendranathan-portrait.jpg" alt="Portrait of Dr. Narendranathan S K" />
+      </div>
+      <div class="url"><span class="dot"></span>narendranathan.vercel.app</div>
+    </div>
+  </div>
+</body>
+</html>

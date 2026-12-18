@@ -140,3 +140,17 @@ PROJECT CLOSED: 2026-11-12
     - Slightly tightened vertical spacing (section margins, h2, job/grant/talk/edu/lead/proj gaps,
       masthead padding) to keep the resume at 3 A4 pages
     - Regenerated public/Dr_Narendranathan_SK_Resume.pdf via headless Chrome and copied to dist/
+
+13. SEO OPTIMISATION (https://narendranathan.vercel.app/)
+    - index.html: lang="en-IN", concise title, meta description/robots, canonical URL
+    - Open Graph (profile) + Twitter summary_large_image with absolute 1200x630 og:image
+    - public/og-cover.png generated from scripts/og-cover.html (Chrome headless)
+    - JSON-LD @graph: WebSite + ProfilePage + Person (worksFor, alumniOf, credentials,
+      sameAs LinkedIn, knowsAbout, address, contact)
+    - Added public/robots.txt and public/sitemap.xml (with image sitemap entry)
+    - Build-time prerendering: src/entry-server.tsx + scripts/prerender.mjs via
+      "vite build --ssr ... --outDir .ssr"; dist/index.html now contains all 10 sections
+      as raw HTML (was an empty <div id="root">); client hydrates with hydrateRoot
+    - Hero portrait alt text enriched with role and institution
+    - npm run build verified: prerendered 78k chars, 0 hydration/console errors,
+      robots/sitemap/og-cover served; docs updated in README.md

@@ -107,11 +107,28 @@ npm run build
 ```
 
 **Output:** The build outputs to `dist/` containing:
-- `index.html` — fully hydrated HTML with SEO metadata, Open Graph tags, JSON-LD
-- `assets/index-CSS-HASH.css` — optimized critical CSS (~39.6 kB, 8.2 kB gzipped)
-- `assets/index-JS-HASH.js` — optimized bundle (~277 kB gzipped)
+- `index.html` — **prerendered** HTML (all section content is in the HTML source for crawlers) with SEO metadata, canonical URL, Open Graph / Twitter tags, and JSON-LD (`WebSite`, `ProfilePage`, `Person`)
+- `assets/index-CSS-HASH.css` — optimized critical CSS (~41 kB, 8.6 kB gzipped)
+- `assets/index-JS-HASH.js` — optimized bundle (~283 kB, 85 kB gzipped)
+- `robots.txt`, `sitemap.xml`, `og-cover.png` (1200×630 social share image), portrait, favicon, résumé PDF
 
-**Build succeeds when:** `tsc -b && vite build` completes with no errors.
+**Build pipeline:** `tsc -b` → client build (`vite build`) → SSR bundle (`vite build --ssr src/entry-server.tsx --outDir .ssr`) → `scripts/prerender.mjs` injects the rendered React markup into `dist/index.html` and removes `.ssr/`. The client hydrates the prerendered markup (`hydrateRoot`) instead of re-rendering from scratch.
+
+**Build succeeds when:** `npm run build` completes with no errors and prints `Prerendered … characters into dist/index.html`.
+
+### SEO & Crawlability
+
+- **Canonical / indexing:** `<link rel="canonical">`, `robots` meta (`index, follow, max-image-preview:large`), `public/robots.txt`, `public/sitemap.xml`.
+- **Social previews:** Open Graph (`og:*`, 1200×630 `public/og-cover.png` at `https://narendranathan.vercel.app/og-cover.png`) and Twitter `summary_large_image` tags. Regenerate the cover after branding changes with headless Chrome:
+  ```bash
+  chrome --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
+    --window-size=1200,630 --screenshot="public/og-cover.png" \
+    "file:///absolute/path/to/scripts/og-cover.html"
+  ```
+- **Structured data:** JSON-LD `@graph` with `WebSite`, `ProfilePage`, and `Person` (job title, employer, alumni, credentials, contact, LinkedIn `sameAs`, `knowsAbout`).
+- **Prerendering:** all 10 sections are present in the raw HTML response (no JS required for crawlers); the SPA hydrates on load.
+- **Content:** single `<h1>` (name), `<h2>` per section, descriptive portrait `alt`, semantic `<header>`, `<main>`, `<nav>`, `<footer>` landmarks.
+- **After deploying:** submit `https://narendranathan.vercel.app/sitemap.xml` in Google Search Console and check the URL in the Rich Results Test / LinkedIn Post Inspector.
 
 ### Résumé PDF
 
@@ -171,7 +188,7 @@ npm run build
 | Script | Description |
 |--------|-------------|
 | `npm run dev` | Start development server at http://127.0.0.1:5173/ |
-| `npm run build` | Production build (`tsc -b && vite build`) |
+| `npm run build` | Production build (`tsc -b && vite build`), SSR prerender into `dist/index.html` |
 | `npm run lint` | Run TypeScript/lint check (configured in project) |
 
 ## 8. Project Architecture
