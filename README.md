@@ -27,8 +27,15 @@ portfolio-dr-narendranathan/
 │   ├─ Dr_Narendranathan_SK_Resume.pdf  # Multi-page downloadable résumé
 │   └─ narendranathan-portrait.jpg   # Optimized portrait (866×1236)
 │
+├─ api/
+│  └─ enquiry.ts            # Vercel Function: validates + emails enquiries via Resend (no storage)
+│
 ├─ resume/
 │  └─ resume.html           # Print-ready source for the PDF résumé
+│
+├─ tests/                   # Vitest unit tests (validation + enquiry handler)
+│
+├─ docs/superpowers/        # Design doc + implementation plan for the enquiry form
 │
 ├─ src/
 │  ├─ assets/               # Local images/illustrations
@@ -44,7 +51,10 @@ portfolio-dr-narendranathan/
 │  │      ├─ ProjectPortfolio.tsx  # 10 project cards with links
 │  │      ├─ ProfessionalSummary.tsx
 │  │      ├─ ContactSection.tsx    # "Let's Connect" section
+│  │      ├─ EnquiryForm.tsx       # Accessible enquiry form (posts to /api/enquiry)
 │  │      └─ Footer.tsx
+│  ├─ lib/
+│  │  └─ enquiry.ts              # Shared validation rules (client + server)
 │  ├─ data/
 │  │  ├─ profile.ts              # Name, designation, contact, location
 │  │  ├─ navigation.ts           # Nav links + external project URLs (10)
@@ -57,6 +67,7 @@ portfolio-dr-narendranathan/
 │  └─ index.css                  # Tailwind v4 base + design tokens + component styles
 │
 ├─ index.html                    # HTML template with SEO/OG/JSON-LD
+├─ .env.example                  # Enquiry form env vars template (never commit real keys)
 ├─ package.json
 ├─ tsconfig.json
 ├─ vite.config.ts
@@ -154,6 +165,45 @@ chrome --headless=new --disable-gpu --no-pdf-header-footer \
 
 Verify the output contains all twelve section headings and that no section is split mid-item.
 
+### Enquiry Form (no database)
+
+The Contact section includes a **Send an Enquiry** form (Name, Email, Subject, Message + hidden honeypot). Submissions are emailed straight to the owner; nothing is stored on the website.
+
+**Open / close behaviour:** the panel is collapsed by default. Clicking the **Enquiry Form / Send an Enquiry** heading opens it and focuses the Name field; clicking the heading again closes it. After a successful submission the form hides automatically, focus moves to a confirmation message, and a **Send another enquiry** button reopens an empty form. If validation or sending fails, the form stays open with the error shown.
+
+**Data flow:** `EnquiryForm.tsx` → `POST /api/enquiry` (`api/enquiry.ts`, a Vercel Function) → shared validation in `src/lib/enquiry.ts` → Resend REST API (`https://api.resend.com/emails`) → inbox. There is no database, no file storage, and no `localStorage`/`sessionStorage` use. Logs contain only status codes, never field values. The function returns `Cache-Control: no-store` and keeps only an in-memory, best-effort rate limit (5 submissions / 10 minutes / IP, reset when the serverless instance recycles).
+
+**Email delivered to the owner:**
+- `Reply-To` is set to the enquirer's email, so replying in Gmail answers them directly.
+- Subject line: `Website enquiry: <subject>`.
+- Plain-text and HTML bodies; all user content is HTML-escaped.
+
+**Environment variables** (set in Vercel → Project → Settings → Environment Variables, then redeploy; see `.env.example`):
+
+| Variable | Required | Default | Notes |
+|----------|----------|---------|-------|
+| `RESEND_API_KEY` | Yes | — | Free key from https://resend.com/api-keys |
+| `ENQUIRY_TO_EMAIL` | No | `sknarengopi@gmail.com` | Recipient inbox |
+| `ENQUIRY_FROM_EMAIL` | No | `Portfolio Enquiry <onboarding@resend.dev>` | Change once a custom domain is verified in Resend |
+| `RESEND_API_URL` | No | `https://api.resend.com/emails` | Override for local stub tests only |
+
+Resend's free tier allows 3,000 emails/month (100/day), which is ample for a contact form. The default `onboarding@resend.dev` sender can deliver to the account owner's own address, so no domain purchase is needed. If the key is missing or sending fails, the form shows a friendly error with a `mailto:` fallback link.
+
+**Local development:** Vite's dev middleware serves the same handler at `POST /api/enquiry`, so `npm run dev` exercises the full path. Set env vars in your shell before starting (PowerShell example):
+
+```powershell
+$env:RESEND_API_KEY="re_your_key"
+npm run dev
+```
+
+Without a real key, point `RESEND_API_URL` at a local stub that accepts `POST /emails`.
+
+**Tests:**
+
+```bash
+npm test   # Vitest: validation rules + handler behaviour (29 tests)
+```
+
 ## 6. Deployment
 
 The project is production-ready and can be deployed to any static host:
@@ -181,14 +231,18 @@ npm run build
 # 3. Ensure your host serves index.html for client-side routing
 ```
 
-**The `dist/` folder is self-contained** — no runtime dependencies, no build steps required on the server.
+> **Enquiry form on static hosts:** `api/enquiry.ts` is a Vercel Function. Pure static hosts (GitHub Pages, S3, etc.) will serve the page and form, but `POST /api/enquiry` will 404, so submissions fail with the fallback email link. Deploy on Vercel (or port the handler to your host's function platform) for the form to send email.
+
+**The `dist/` folder is self-contained** — no runtime dependencies, no build steps required on the server (apart from the Vercel Function in `api/`).
 
 ## 7. Available Scripts
 
 | Script | Description |
 |--------|-------------|
-| `npm run dev` | Start development server at http://127.0.0.1:5173/ |
+| `npm run dev` | Start development server at http://127.0.0.1:5173/ (includes `/api/enquiry` middleware) |
 | `npm run build` | Production build (`tsc -b && vite build`), SSR prerender into `dist/index.html` |
+| `npm test` | Run Vitest unit tests (`tests/*.test.ts`) |
+| `npm run preview` | Serve the production build locally (static only — no `/api` function) |
 | `npm run lint` | Run TypeScript/lint check (configured in project) |
 
 ## 8. Project Architecture
@@ -236,7 +290,8 @@ The site uses Tailwind CSS v4 with a custom theme defined in `src/index.css`. De
 - **`sections/ResearchSection.tsx`** — Statistics grid (4 cols lg), grants cards, publications list; height ≈993px
 - **`sections/LeadershipSection.tsx`** — Grid of 6 professional role cards + Invited Academic Engagements (4 cards: 3 Resource Person sessions + 1 Roundtable Speaker) + Awards (3 cards) + Skills list
 - **`sections/ProjectPortfolio.tsx`** — 10 project cards in two-column layout; each has title, description, icon, "View Application" link
-- **`sections/ContactSection.tsx`** — "Let's Connect" heading + email/phone/LinkedIn/location cards and buttons
+- **`sections/ContactSection.tsx`** — "Let's Connect" heading + email/phone/LinkedIn/location cards and buttons + enquiry form panel
+- **`sections/EnquiryForm.tsx`** — Accessible enquiry form (client validation, sending/success/error states, honeypot) posting to `/api/enquiry`
 - **`components/ui/SectionHeading.tsx`** — Reusable section title component
 
 ### Data Layer
@@ -323,7 +378,7 @@ The page uses a warm, layered SaaS-style visual language built from reusable pri
 8. **DigitalTransformation** — Connected 4-stage ecosystem as a card pipeline (Student Exam Services → Scheduling Engine → Examination Conduct → Evaluation & Results) with numbered steps, icons, and arrow connectors
 9. **ProjectPortfolio** — 10 project cards in two-column layout with icons, descriptions, "View Application / View Project" links (all original URLs from reference)
 10. **WhyWellSuitied** — 6 visually distinguished cards (Precision in Examinations, Institutional Leadership, Accreditation Knowledge, Digital Systems Expertise, Large-Scale Examination Management, Distinctive Professional Blend)
-11. **ContactSection** — "Let's Connect" heading + email `mailto:sknarengopi@gmail.com`, phone `tel:+917200274636`, LinkedIn `https://www.linkedin.com/in/drnarendranathansk/`, location Chennai, Tamil Nadu, "Contact Me" / "Call Now" buttons
+11. **ContactSection** — "Let's Connect" heading + email `mailto:sknarengopi@gmail.com`, phone `tel:+917200274636`, LinkedIn `https://www.linkedin.com/in/drnarendranathansk/`, location Chennai, Tamil Nadu, "Contact Me" / "Call Now" buttons + **Send an Enquiry** form (collapsible: opens on clicking the heading, auto-hides after successful submit, emails directly, stores nothing)
 12. **Footer** — `Dr. Narendranathan S K | Controller of Examinations | Academic Leader | Digital Transformation Specialist`
 
 ## 11. Responsive Breakpoints
@@ -370,6 +425,7 @@ All project links are extracted from the reference website and open in new tabs:
 - **Email:** `mailto:sknarengopi@gmail.com` (click-to-email)
 - **LinkedIn:** `https://www.linkedin.com/in/drnarendranathansk/` (opens in a new tab)
 - **Location:** Chennai, Tamil Nadu
+- **Enquiry form:** `POST /api/enquiry` → Resend REST API → `sknarengopi@gmail.com` (no database; see §5 "Enquiry Form")
 
 All external links include `target="_blank"` and `rel="noopener noreferrer"` for security.
 
@@ -391,6 +447,7 @@ All external links include `target="_blank"` and `rel="noopener noreferrer"` for
 | **Why cards** | Pink icon tiles used instead of plain icons as per project requirements, while preserving the two-column layout |
 | **Font rendering** | Sora is the specified font; fallback to system sans-serif if not loaded; may render slightly differently across OSes |
 | **Pixel-perfect** | Visual fidelity has been verified via headless Chrome CDP screenshots and CDP-based height/spacing comparisons; exact pixel matching is not claimed but all spacing, typography, color, and layout differences have been corrected to the closest achievable technical reality |
+| **Enquiry form** | Requires Vercel (or another serverless host) plus `RESEND_API_KEY`; without the key the form reports that it is not configured and shows the `mailto:` fallback. Rate limiting is in-memory per serverless instance, so it is best-effort. No data is stored by the site |
 
 ## 14. Acknowledgments
 

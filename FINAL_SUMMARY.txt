@@ -156,3 +156,40 @@ PROJECT CLOSED: 2026-11-12
       robots/sitemap/og-cover served; docs updated in README.md
     - Added Google Search Console verification file public/googlee29ab9a906171956.html
       (served at /googlee29ab9a906171956.html)
+
+14. ENQUIRY FORM (NO DATABASE)
+    - Contact section: new "Send an Enquiry" panel (Name, Email, Subject, Message + hidden honeypot)
+    - Shared validation: src/lib/enquiry.ts (name 2-100, email <=254, subject 2-150, message 10-5000)
+    - Serverless handler: api/enquiry.ts (Vercel Function, Web Request/Response)
+      POST only, 10 KB body cap, honeypot, in-memory rate limit 5/10 min/IP,
+      html-escaped email body, Reply-To = enquirer, no-store responses, no PII in logs
+    - Sends via Resend REST API (fetch, no SDK): https://api.resend.com/emails
+      Env vars: RESEND_API_KEY (required), ENQUIRY_TO_EMAIL (default sknarengopi@gmail.com),
+      ENQUIRY_FROM_EMAIL (default Portfolio Enquiry <onboarding@resend.dev>),
+      RESEND_API_URL (test override). Template in .env.example
+    - Nothing stored: no database, no files, no localStorage/sessionStorage on the site
+    - Vite dev middleware serves /api/enquiry so npm run dev exercises the full path
+    - Frontend: src/components/sections/EnquiryForm.tsx rendered in ContactSection
+      inline errors with aria-invalid/aria-describedby, focus first invalid field,
+      role=status success, role=alert error with mailto fallback, disabled while sending
+    - Tests: Vitest (29 tests) in tests/ - validation + handler behaviour; "npm test" script
+    - E2E verified in headless Chrome against dev middleware + stub Resend endpoint:
+      invalid submit (0 calls, 4 errors), valid submit (1 email, correct payload),
+      honeypot (0 calls), upstream failure (alert + mailto link); no console errors
+    - Screenshots reviewed at 1440 and 390; no horizontal overflow in Contact section
+    - Docs: design + plan in docs/superpowers/, README "Enquiry Form (no database)" section
+    - To activate on Vercel: set RESEND_API_KEY in project env vars and redeploy
+
+15. ENQUIRY FORM OPEN/AUTO-HIDE UX
+    - Enquiry panel is collapsed by default; clicking the "Enquiry Form / Send an Enquiry"
+      heading opens the form and moves focus to the Name field (aria-expanded/aria-controls)
+    - On successful submission the form auto-hides, the success confirmation is shown and
+      focused, and a "Send another enquiry" button (or clicking the heading again) reopens
+      an empty form
+    - Validation errors and send failures keep the form open with messages
+    - Dev env fix: vite.config.ts now re-reads .env/.env.local per request and treats file
+      values as authoritative in dev (file: 2026-12-20)
+    - E2E verified in headless Chrome (collapsed -> open -> invalid stays open -> valid
+      auto-hides + success focused -> reopen empty -> honeypot auto-hides -> close);
+      0 console errors; screenshots at 1440 and 390; no horizontal overflow
+    - npm test 29/29 pass; npm run build passes (prerender 80,216 chars)

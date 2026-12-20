@@ -1,5 +1,6 @@
 import { Linkedin, Mail, MapPin, Phone, Sparkles } from 'lucide-react'
 import { profile } from '../../data/profile'
+import { EnquiryForm } from './EnquiryForm'
 
 export function ContactSection() {
   return (
@@ -121,6 +122,8 @@ export function ContactSection() {
             </div>
           </div>
         </div>
+
+        <EnquiryForm />
       </div>
     </section>
   )
