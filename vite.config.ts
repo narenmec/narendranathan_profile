@@ -119,7 +119,7 @@ function enquiryDevApi(): Plugin {
           })
 
           const mod = await server.ssrLoadModule('/api/enquiry.ts')
-          const response: Response = await mod.default(request)
+          const response: Response = await mod.default.fetch(request)
 
           res.statusCode = response.status
           response.headers.forEach((value, key) => res.setHeader(key, value))

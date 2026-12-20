@@ -58,8 +58,15 @@ afterEach(() => {
 })
 
 describe('POST /api/enquiry', () => {
+  it('exports the Vercel Web-standard fetch handler object', () => {
+    // A default-exported function would be invoked Node-style by Vercel with
+    // (IncomingMessage, ServerResponse); the object + fetch shape is required.
+    expect(typeof handler).toBe('object')
+    expect(typeof handler.fetch).toBe('function')
+  })
+
   it('sends a valid enquiry through Resend with reply-to and no-store caching', async () => {
-    const response = await handler(enquiryRequest(validPayload, { ip: '198.51.100.10' }))
+    const response = await handler.fetch(enquiryRequest(validPayload, { ip: '198.51.100.10' }))
 
     expect(response.status).toBe(200)
     expect(await json(response)).toEqual({ ok: true })
@@ -94,7 +101,7 @@ describe('POST /api/enquiry', () => {
     vi.stubEnv('ENQUIRY_FROM_EMAIL', 'Website <website@example.org>')
     vi.stubEnv('RESEND_API_URL', 'http://127.0.0.1:4599/emails')
 
-    const response = await handler(enquiryRequest(validPayload, { ip: '198.51.100.11' }))
+    const response = await handler.fetch(enquiryRequest(validPayload, { ip: '198.51.100.11' }))
 
     expect(response.status).toBe(200)
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit]
@@ -111,7 +118,7 @@ describe('POST /api/enquiry', () => {
       subject: 'Session on <script>alert(1)</script> & OBE',
       message: 'Line one\nLine two with <img src=x onerror=alert(1)> & 🎓\nLine three',
     }
-    const response = await handler(enquiryRequest(payload, { ip: '198.51.100.12' }))
+    const response = await handler.fetch(enquiryRequest(payload, { ip: '198.51.100.12' }))
 
     expect(response.status).toBe(200)
     const body = JSON.parse(String((fetchMock.mock.calls[0] as [string, RequestInit])[1].body))
@@ -131,7 +138,7 @@ describe('POST /api/enquiry', () => {
   })
 
   it('returns 405 for non-POST methods and does not call Resend', async () => {
-    const response = await handler(enquiryRequest(undefined, { method: 'GET' }))
+    const response = await handler.fetch(enquiryRequest(undefined, { method: 'GET' }))
 
     expect(response.status).toBe(405)
     expect(response.headers.get('allow')).toBe('POST')
@@ -140,7 +147,7 @@ describe('POST /api/enquiry', () => {
   })
 
   it('short-circuits the honeypot with a success response and no Resend call', async () => {
-    const response = await handler(
+    const response = await handler.fetch(
       enquiryRequest({ ...validPayload, botcheck: 'I am a bot' }, { ip: '198.51.100.13' }),
     )
 
@@ -150,7 +157,7 @@ describe('POST /api/enquiry', () => {
   })
 
   it('still succeeds for empty botcheck', async () => {
-    const response = await handler(
+    const response = await handler.fetch(
       enquiryRequest({ ...validPayload, botcheck: '' }, { ip: '198.51.100.14' }),
     )
 
@@ -159,7 +166,7 @@ describe('POST /api/enquiry', () => {
   })
 
   it('returns 400 with field errors for invalid submissions', async () => {
-    const response = await handler(
+    const response = await handler.fetch(
       enquiryRequest({ name: 'A', email: 'nope', subject: 'x', message: 'short' }, { ip: '198.51.100.15' }),
     )
 
@@ -177,7 +184,7 @@ describe('POST /api/enquiry', () => {
   })
 
   it('returns 400 for malformed JSON', async () => {
-    const response = await handler(
+    const response = await handler.fetch(
       enquiryRequest(undefined, { rawBody: '{"name": ', ip: '198.51.100.16' }),
     )
 
@@ -187,14 +194,14 @@ describe('POST /api/enquiry', () => {
   })
 
   it('returns 413 when content-length or body exceeds 10,000 bytes', async () => {
-    const byHeader = await handler(
+    const byHeader = await handler.fetch(
       enquiryRequest(validPayload, {
         ip: '198.51.100.17',
         headers: { 'content-length': '10001' },
       }),
     )
     const hugeMessage = 'm'.repeat(10_500)
-    const byBody = await handler(
+    const byBody = await handler.fetch(
       enquiryRequest({ ...validPayload, message: hugeMessage }, { ip: '198.51.100.18' }),
     )
 
@@ -205,10 +212,10 @@ describe('POST /api/enquiry', () => {
 
   it('rate limits an IP after 5 submissions in 10 minutes', async () => {
     for (let i = 0; i < 5; i += 1) {
-      const ok = await handler(enquiryRequest(validPayload, { ip: '198.51.100.19' }))
+      const ok = await handler.fetch(enquiryRequest(validPayload, { ip: '198.51.100.19' }))
       expect(ok.status).toBe(200)
     }
-    const limited = await handler(enquiryRequest(validPayload, { ip: '198.51.100.19' }))
+    const limited = await handler.fetch(enquiryRequest(validPayload, { ip: '198.51.100.19' }))
 
     expect(limited.status).toBe(429)
     expect(Number(limited.headers.get('retry-after'))).toBeGreaterThan(0)
@@ -221,13 +228,13 @@ describe('POST /api/enquiry', () => {
 
   it('uses the first address from x-forwarded-for for rate limiting', async () => {
     for (let i = 0; i < 5; i += 1) {
-      await handler(
+      await handler.fetch(
         enquiryRequest(validPayload, {
           ip: `198.51.100.20, 10.0.0.${i}`,
         }),
       )
     }
-    const limited = await handler(
+    const limited = await handler.fetch(
       enquiryRequest(validPayload, { ip: '198.51.100.20, 10.0.0.99' }),
     )
 
@@ -237,7 +244,7 @@ describe('POST /api/enquiry', () => {
   it('returns 500 with a configuration message when RESEND_API_KEY is missing', async () => {
     vi.stubEnv('RESEND_API_KEY', '')
 
-    const response = await handler(enquiryRequest(validPayload, { ip: '198.51.100.21' }))
+    const response = await handler.fetch(enquiryRequest(validPayload, { ip: '198.51.100.21' }))
 
     expect(response.status).toBe(500)
     expect(await json(response)).toEqual({
@@ -262,7 +269,7 @@ describe('POST /api/enquiry', () => {
       message: 'My private medical enquiry details are inside this message.',
     }
 
-    const response = await handler(enquiryRequest(payload, { ip: '198.51.100.22' }))
+    const response = await handler.fetch(enquiryRequest(payload, { ip: '198.51.100.22' }))
 
     expect(response.status).toBe(502)
     expect(await json(response)).toEqual({
@@ -281,7 +288,7 @@ describe('POST /api/enquiry', () => {
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
     fetchMock.mockRejectedValueOnce(new TypeError('fetch failed'))
 
-    const response = await handler(enquiryRequest(validPayload, { ip: '198.51.100.23' }))
+    const response = await handler.fetch(enquiryRequest(validPayload, { ip: '198.51.100.23' }))
 
     expect(response.status).toBe(502)
     expect(await json(response)).toEqual({

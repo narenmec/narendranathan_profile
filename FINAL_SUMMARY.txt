@@ -193,3 +193,18 @@ PROJECT CLOSED: 2026-11-12
       auto-hides + success focused -> reopen empty -> honeypot auto-hides -> close);
       0 console errors; screenshots at 1440 and 390; no horizontal overflow
     - npm test 29/29 pass; npm run build passes (prerender 80,216 chars)
+
+16. VERCEL PRODUCTION FIX - ENQUIRY FUNCTION HANDLER SHAPE
+    - Production POST /api/enquiry failed with FUNCTION_INVOCATION_FAILED; the form showed the
+      generic fallback "Unable to send your enquiry right now..."
+    - Cause: api/enquiry.ts used a default-exported function. On the Vercel Node.js runtime a
+      default function export is invoked Node-style with (IncomingMessage, ServerResponse), so
+      request.headers.get threw. Web handlers must be `export default { fetch(request) {} }`
+      or named POST/GET exports.
+    - Fix: api/enquiry.ts now exports default { fetch(request: Request): Promise<Response> };
+      Vite dev middleware calls mod.default.fetch(request); tests call handler.fetch(...)
+    - Added regression test asserting the export is an object with a fetch function
+    - Local check: GET /api/enquiry -> 405 JSON + Allow: POST; invalid POST -> 400 JSON
+    - npm test 30/30 pass; build passes
+    - Action required: redeploy the project on Vercel (with RESEND_API_KEY = new key and
+      ENQUIRY_TO_EMAIL = sknarengopi@gmail.com set in Project Settings -> Environment Variables)

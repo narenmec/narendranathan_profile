@@ -97,7 +97,7 @@ function buildEmail(value: EnquiryValue) {
   return { subject, text, html }
 }
 
-export default async function handler(request: Request): Promise<Response> {
+async function handleEnquiry(request: Request): Promise<Response> {
   if (request.method !== 'POST') {
     return jsonResponse({ ok: false, error: 'Method not allowed' }, 405, { Allow: 'POST' })
   }
@@ -196,4 +196,14 @@ export default async function handler(request: Request): Promise<Response> {
   }
 
   return jsonResponse({ ok: true }, 200)
+}
+
+// Vercel Node.js runtime: a default-exported *function* is invoked Node-style
+// with (IncomingMessage, ServerResponse). Exporting an object with `fetch`
+// opts into the Web-standard handler signature so every HTTP method reaches
+// our handler with a real `Request` and returns a `Response`.
+export default {
+  fetch(request: Request): Promise<Response> {
+    return handleEnquiry(request)
+  },
 }
