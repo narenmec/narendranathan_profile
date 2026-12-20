@@ -204,7 +204,11 @@ PROJECT CLOSED: 2026-11-12
     - Fix: api/enquiry.ts now exports default { fetch(request: Request): Promise<Response> };
       Vite dev middleware calls mod.default.fetch(request); tests call handler.fetch(...)
     - Added regression test asserting the export is an object with a fetch function
+    - Follow-up: made api/enquiry.ts fully self-contained (ZERO imports) because the project is
+      ESM ("type": "module") and an extensionless relative import can fail at runtime in
+      Vercel's Node ESM loader; validation rules mirrored from src/lib/enquiry.ts
+    - Added tests: export shape, no local imports/requires in api file, parity with the client
+      validator; npm test 32/32 pass; build passes
     - Local check: GET /api/enquiry -> 405 JSON + Allow: POST; invalid POST -> 400 JSON
-    - npm test 30/30 pass; build passes
-    - Action required: redeploy the project on Vercel (with RESEND_API_KEY = new key and
-      ENQUIRY_TO_EMAIL = sknarengopi@gmail.com set in Project Settings -> Environment Variables)
+    - Action required: redeploy the full project (including api/) on Vercel, with env vars
+      RESEND_API_KEY (new key) and ENQUIRY_TO_EMAIL=sknarengopi@gmail.com set in Vercel

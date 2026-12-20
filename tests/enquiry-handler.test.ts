@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import handler from '../api/enquiry'
 
@@ -63,6 +64,38 @@ describe('POST /api/enquiry', () => {
     // (IncomingMessage, ServerResponse); the object + fetch shape is required.
     expect(typeof handler).toBe('object')
     expect(typeof handler.fetch).toBe('function')
+  })
+
+  it('keeps api/enquiry.ts self-contained so Vercel never resolves local ESM imports', () => {
+    const source = readFileSync(new URL('../api/enquiry.ts', import.meta.url), 'utf8')
+    expect(source).not.toMatch(/^\s*import\s/m)
+    expect(source).not.toMatch(/\brequire\s*\(/)
+  })
+
+  it('validates exactly like the shared client validator', async () => {
+    const { validateEnquiry } = await import('../src/lib/enquiry')
+    const cases = [
+      {},
+      { name: 'A', email: 'bad', subject: 'x', message: 'short' },
+      { ...validPayload, email: 'a@b' },
+      { ...validPayload, subject: 'line1\nline2' },
+      { ...validPayload, message: 'm'.repeat(5001) },
+      { ...validPayload, name: '  Valid Name  ' },
+    ]
+
+    for (let i = 0; i < cases.length; i += 1) {
+      const ip = `198.51.100.${50 + i}`
+      const response = await handler.fetch(enquiryRequest(cases[i], { ip }))
+      const expected = validateEnquiry(cases[i])
+
+      if (expected.ok) {
+        expect(response.status).toBe(200)
+      } else {
+        expect(response.status).toBe(400)
+        const body = await json(response)
+        expect(body.errors).toEqual(expected.errors)
+      }
+    }
   })
 
   it('sends a valid enquiry through Resend with reply-to and no-store caching', async () => {
