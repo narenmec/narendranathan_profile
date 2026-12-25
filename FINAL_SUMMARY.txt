@@ -238,5 +238,25 @@ PROJECT CLOSED: 2026-11-12
       prerenders 80,541 chars; 64/64 SEO checks; CDP 1440/390/360 no overflow + 0 console
       errors + mobile menu works; Lighthouse mobile 98/100/100/100 (LCP 2.2s, CLS 0),
       desktop 100/100/100/100; dist/ copied back to the project
-    - NOT yet live: next Vercel production deploy required; GSC sitemap submission, URL
-      inspection and external PSI/Rich Results checks need manual action after deploy
+    - NOT yet live (at time of build): next Vercel production deploy required; GSC sitemap
+      submission, URL inspection and external PSI/Rich Results checks need manual action
+
+18. LIVE DEPLOYMENT VERIFIED (2026-12-25, after Vercel redeploy)
+    - https://narendranathan.vercel.app/ returns 200 (91,025 bytes, prerendered root present,
+      X-Vercel-Cache HIT); live HTML is identical to the verified local build after
+      normalising asset hashes (Vercel-built assets: index-BDzX9EKV.js, index-BICv9WTF.css)
+    - Live title = "Dr. Narendranathan S K | Academic Leader | Controller of Examinations";
+      supplied meta description, canonical, robots allow indexing, OG/Twitter -> og-image.jpg
+    - All assets 200: robots.txt, sitemap.xml (lastmod 2026-12-25 + caption), og-image.jpg
+      (image/jpeg 88 KB), portrait.jpg + three WebP variants, self-hosted Sora woff2 fonts +
+      OFL.txt, GSC verification file, favicon, resume PDF; no Google Fonts references
+    - Live Chromium QA at 1440/390/360: no horizontal overflow; 0 console/runtime errors;
+      h1=1 h2=11 h3=44 h4=21; 2 Sora faces loaded; portrait loads WebP; mobile menu
+      open/link-close/reopen/Escape-close pass; project link name includes project title
+    - validator.schema.org on live URL: 0 errors, 0 warnings (WebSite, ProfilePage, Person,
+      CollegeOrUniversity, EducationalOccupationalCredential, ImageObject, PostalAddress)
+    - Lighthouse live mobile: Performance 99, SEO 100, Accessibility 100, Best Practices 100
+      (FCP 1.4s, LCP 2.0s, TBT 70ms, CLS 0, 202 KiB, 0 failed audits)
+    - Lighthouse live desktop: 100 / 100 / 100 / 100 (FCP 0.4s, LCP 0.5s, TBT 0ms, CLS 0)
+    - PageSpeed Insights API still returned HTTP 429 (quota) from this environment; GSC
+      sitemap submission and URL Inspection "Request Indexing" remain manual

@@ -35,10 +35,9 @@ export function ProjectPortfolio() {
         <SectionHeading title="Innovative Web Applications & Projects" />
 
         <p className="body-text mt-4 max-w-[1035px]">
-          Dr. Narendranathan has developed a suite of web applications, leveraging
-          modern AI tools and full-stack development expertise to streamline
-          academic and administrative workflows and enhance institutional
-          efficiency.
+          I have developed a suite of web applications, leveraging modern AI
+          tools and full-stack development expertise to streamline academic and
+          administrative workflows and enhance institutional efficiency.
         </p>
 
         <div className="mt-8 grid gap-x-16 gap-y-10 md:grid-cols-2">

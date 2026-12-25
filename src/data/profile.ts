@@ -6,7 +6,7 @@ export const profile = {
     'Controller of Examinations | Academic Leader | Researcher | Digital Transformation Specialist',
   qualifications: 'M.E., MBA, Ph.D. in Mechanical Engineering',
   intro:
-    'Dr. Narendranathan S K is a researcher and academic leader with over 18 years of experience in higher education, serving as Controller of Examinations at Agni College of Technology (Autonomous), Chennai. He drives end-to-end automation of examination systems with a focus on accuracy, transparency, and scalability.',
+    'A researcher and academic leader with over 18 years of experience in higher education, I serve as Controller of Examinations at Agni College of Technology (Autonomous), Chennai. I drive end-to-end automation of examination systems with a focus on accuracy, transparency, and scalability.',
   highlights: [
     '18+ Years in Higher Education',
     'Controller of Examinations (Autonomous Institution)',

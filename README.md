@@ -128,13 +128,27 @@ npm run build
 
 **Output:** The build outputs to `dist/` containing:
 - `index.html` — **prerendered** HTML (all section content is in the HTML source for crawlers) with SEO metadata, canonical URL, Open Graph / Twitter tags, and JSON-LD (`WebSite`, `ProfilePage`, `Person`)
-- `assets/index-CSS-HASH.css` — optimized critical CSS (~41 kB, 8.6 kB gzipped)
-- `assets/index-JS-HASH.js` — optimized bundle (~283 kB, 85 kB gzipped)
+- `assets/index-CSS-HASH.css` — optimized critical CSS (~48 kB, 9.8 kB gzipped)
+- `assets/index-JS-HASH.js` — optimized bundle (~294 kB, 88 kB gzipped)
 - `robots.txt`, `sitemap.xml`, `og-image.jpg` (1200×630 social share image), portrait (`jpg` + `webp` variants), favicon, résumé PDF
 
 **Build pipeline:** `tsc -b` → client build (`vite build`) → SSR bundle (`vite build --ssr src/entry-server.tsx --outDir .ssr`) → `scripts/prerender.mjs` injects the rendered React markup into `dist/index.html` and removes `.ssr/` → `scripts/validate-seo.mjs` fails the build if any SEO requirement regresses. The client hydrates the prerendered markup (`hydrateRoot`) instead of re-rendering from scratch.
 
 **Build succeeds when:** `npm run build` completes with no errors, prints `Prerendered … characters into dist/index.html`, and ends with every SEO check marked `PASS`.
+
+**If `npm run build` fails with `'tsc' is not recognized`:** dependencies are not installed. `tsc` lives in `node_modules/.bin`, and `npm run build` does not install packages by itself. Run `npm ci` first — and run it on a path **not** managed by Google Drive, because Google Drive's virtual filesystem can write zero-byte packages during npm extraction (seen on this `H:\My Drive\...` copy). Copy the project to a normal local folder and build there:
+
+```powershell
+$src = "H:\My Drive\OpencodeProject-D\OpenCode_Project\narendranathan_profile-main"
+$dst = "C:\dev\narendranathan_profile-main"
+robocopy $src $dst /E /XD node_modules dist .ssr dist-ssr .git
+cd $dst
+npm ci
+npm run build
+npm test
+```
+
+Vercel runs `npm ci` in its own Linux build environment, so production deployments are unaffected. `dist/` is generated and gitignored; do not commit it.
 
 ### SEO & Crawlability
 

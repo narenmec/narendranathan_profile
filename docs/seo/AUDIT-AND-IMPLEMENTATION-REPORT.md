@@ -178,11 +178,9 @@ No doorway pages, hidden keyword blocks or duplicated pages were created. The si
 
 Final mobile targets: LCP 2.2 s ≤ 2.5 s, TBT/INP proxy 50 ms ≤ 200 ms, CLS 0 ≤ 0.1. Only remaining “render-blocking” item is the site’s own CSS (159 ms simulated); the third-party Google Fonts block is gone. These are local preview measurements (uncompressed local server), not field data; Vercel CDN compression should be equal or better.
 
-### External validation — not yet possible
-- **Not deployed from this session** (no Vercel credentials / repo push). The live site still serves the previous build; `og-image.jpg`, the new title, self-hosted font and new schema will only be externally visible after the next Vercel production deploy.
-- PageSpeed Insights API was attempted for the live URL but returned **HTTP 429 (quota)** for this environment. Re-run after deploy at https://pagespeed.web.dev/.
-- Google Rich Results Test / Schema Validator: please run after deploy. `ProfilePage` + `Person` are valid Schema.org but are not a Google “rich result” type, so Rich Results Test may report “no eligible rich results” — that is expected; Schema Validator should show zero errors.
-- Google Search Console verification and sitemap submission are **not done**; they require your Google account.
+### External validation at initial implementation time (superseded by §9)
+- At the time of implementation the changes had not yet been deployed (no Vercel credentials in that session); the live site served the previous build.
+- After the follow-up redeploy, the live checks, Schema Validator, browser QA and Lighthouse were completed — see §9.
 
 ---
 
@@ -220,7 +218,7 @@ Final mobile targets: LCP 2.2 s ≤ 2.5 s, TBT/INP proxy 50 ms ≤ 200 ms, CLS 0
 
 | Task | Why | What is needed from you |
 |---|---|---|
-| Production deploy | Makes all changes live | Push the repo or run `vercel --prod` (see §8) |
+| Production deploy | **Done** — live verification passed (see §9) | — |
 | Google Search Console | Verification, sitemap, indexing | Your Google account |
 | Verified profile URLs for `sameAs` | Strengthens the Person entity and brand association | Working URLs for Scholar, ORCID, ResearchGate, institutional profile |
 | Publication metadata | Phase 7 completeness; enables meaningful publication links / `ScholarlyArticle` | Verified author lists, journal names, volume/issue, DOI links |
@@ -271,9 +269,42 @@ External tools after deploy:
 
 ---
 
-## 9. Status summary
+## 9. Live deployment verification — 25 December 2026 (after Vercel redeploy)
 
-- **Implemented and verified locally:** metadata, JSON-LD, OG/Twitter, OG image, WebP portrait variants, preloads, self-hosted font, heading hierarchy, descriptive link text, accessibility fixes, sitemap/robots checks, prerendering, clean production build, 32/32 unit tests, 64/64 SEO checks, CDP QA at 1440/390/360 (0 errors, no overflow), Lighthouse 98–100 / 100 / 100 / 100.
-- **Implemented but not externally verified:** everything above on the live domain — pending the next Vercel production deployment.
-- **Requires manual action:** deploy, GSC verification/sitemap/indexing request, external validators, enrichment of publications and `sameAs` profiles.
+The production site at https://narendranathan.vercel.app/ was re-checked after deployment:
+
+| Check | Result |
+|---|---|
+| Homepage | **200**, 91,025 bytes, `X-Vercel-Cache: HIT`, prerendered `<div id="root">` content present |
+| Title | `Dr. Narendranathan S K \| Academic Leader \| Controller of Examinations` |
+| Meta description | Supplied description present |
+| Canonical / robots | `https://narendranathan.vercel.app/` / `index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1`, no `noindex` |
+| OG / Twitter | `og:image` → `https://narendranathan.vercel.app/og-image.jpg`, `twitter:card=summary_large_image` |
+| Google Fonts references | **None**; `/fonts/sora-latin.woff2` preloaded, 2 Sora faces load in browser |
+| Portrait preload / WebP | Present; browser loaded `narendranathan-portrait-480.webp` (complete) |
+| Headings | `h1=1`, `h2=11`, `h3=44`, `h4=21` |
+| JSON-LD | `WebSite`, `ProfilePage`, `Person`; alternate names, plain email, LinkedIn-only `sameAs`, 14 `knowsAbout`, 3 awards, 4 credentials |
+| Live HTML vs verified local build | **Identical** after normalising built asset hashes (live uses Vercel-built `index-BDzX9EKV.js` / `index-BICv9WTF.css`) |
+| `robots.txt` | 200, exact required content |
+| `sitemap.xml` | 200, single canonical homepage, `lastmod` 2026-12-25, caption present |
+| `og-image.jpg` | 200, `image/jpeg`, 88,081 bytes |
+| Portrait / WebP variants | `portrait.jpg` 200 (138 KB), `.webp` 200 (62.6 KB), `-480.webp` 200 (18 KB), `-720.webp` 200 (39.9 KB) |
+| Fonts | `sora-latin.woff2` 200 (34 KB), `sora-latin-ext.woff2` 200 (15.4 KB), `OFL.txt` 200 |
+| GSC verification file | `googlee29ab9a906171956.html` → 200 (53 bytes, correct content) |
+| Résumé / favicon | 200 PDF 297 KB / 200 SVG |
+| Live Chromium QA (1440 / 390 / 360) | No horizontal overflow; 0 console/runtime errors; hydration intact; mobile menu open / link-close / reopen / Escape-close all pass; project link name `View Application: Verification System` |
+| Schema Markup Validator (validator.schema.org) | **0 errors, 0 warnings**; types detected: `WebSite`, `ProfilePage`, `Person`, `CollegeOrUniversity`, `EducationalOccupationalCredential`, `ImageObject`, `PostalAddress`, `Country` |
+| Lighthouse live mobile (25 Dec 2026, 05:12 UTC) | **Performance 99, SEO 100, Accessibility 100, Best Practices 100** — FCP 1.4 s, LCP 2.0 s, TBT 70 ms, CLS 0, Speed Index 1.7 s, 202 KiB; 0 failed binary audits |
+| Lighthouse live desktop | **100 / 100 / 100 / 100** — FCP 0.4 s, LCP 0.5 s, TBT 0 ms, CLS 0, Speed Index 0.7 s, 181 KiB; 0 failed binary audits |
+| PageSpeed Insights API | Still returned **HTTP 429** (quota) for this environment; use https://pagespeed.web.dev/ for field/CrUX data when it becomes available |
+
+**Still manual:** Google Search Console sitemap submission and URL Inspection “Request Indexing”; GSC Page indexing / Performance monitoring. External search-engine indexing is not confirmed by this check.
+
+---
+
+## 10. Status summary
+
+- **Implemented and verified on the live deployment:** metadata, JSON-LD (Schema Validator 0 errors / 0 warnings), OG/Twitter, `og-image.jpg`, WebP portrait variants, preloads, self-hosted font, heading hierarchy, descriptive link text, accessibility, sitemap/robots, prerendering, live Chromium QA at 1440/390/360, and live Lighthouse **99/100/100/100 mobile** and **100/100/100/100 desktop**.
+- **Verified locally only:** 32/32 unit tests, 64/64 SEO checks in `npm run build` (also run on every Vercel build), and the local preview runs.
+- **Requires manual action:** Google Search Console sitemap submission + URL Inspection request indexing; PageSpeed Insights field-data review (API was rate-limited); enrichment of publications (authors, journal, DOI links) and `sameAs` profile URLs when you can provide verified links.
 - **Not done intentionally:** no fabricated publications/DOIs/profile links, no fake backlinks, no duplicate keyword pages, no framework migration, no redesign, no new dependencies.
