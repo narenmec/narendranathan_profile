@@ -1,6 +1,6 @@
 type SectionHeadingProps = {
   title: string
-  as?: 'h1' | 'h2'
+  as?: 'h1' | 'h2' | 'h3' | 'h4'
   variant?: 'primary' | 'secondary'
   light?: boolean
   className?: string

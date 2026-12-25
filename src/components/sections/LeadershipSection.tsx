@@ -65,7 +65,7 @@ export function LeadershipGrid() {
 export function ResourcePersonSection() {
   return (
     <div className="mt-14">
-      <SectionHeading title="Invited Academic Engagements" variant="secondary" />
+      <SectionHeading title="Invited Academic Engagements" variant="secondary" as="h3" />
 
       <div className="mt-6 grid gap-[15px] md:grid-cols-3">
         {resourcePersonTalks.map((talk) => (
@@ -79,9 +79,9 @@ export function ResourcePersonSection() {
               </p>
             </div>
 
-            <h3 className="mt-3 text-[1.06rem] font-semibold leading-[1.35] text-body">
+            <h4 className="mt-3 text-[1.06rem] font-semibold leading-[1.35] text-body">
               {talk.topic}
-            </h3>
+            </h4>
 
             <p className="mt-2 text-[0.875rem] font-light leading-[1.5] text-muted">
               {talk.period}
@@ -104,7 +104,7 @@ export function ResourcePersonSection() {
 export function AwardsSection() {
   return (
     <div className="mt-14">
-      <SectionHeading title="Awards & Recognition" variant="secondary" />
+      <SectionHeading title="Awards & Recognition" variant="secondary" as="h3" />
 
       <div className="mt-6 grid gap-[15px] sm:grid-cols-2 lg:grid-cols-3">
         {awards.map((award) => {
@@ -118,9 +118,9 @@ export function AwardsSection() {
               <span className="icon-tile-solid">
                 <Icon size={19} strokeWidth={1.7} aria-hidden="true" />
               </span>
-              <h3 className="mt-3 text-[1.06rem] font-semibold leading-[1.35] text-body">
+              <h4 className="mt-3 text-[1.06rem] font-semibold leading-[1.35] text-body">
                 {award.title}
-              </h3>
+              </h4>
               <p className="mt-1.5 text-[0.875rem] font-light leading-[1.55] text-body">
                 <strong className="font-semibold">{award.year}</strong>
                 <span aria-hidden="true"> | </span>
@@ -137,14 +137,14 @@ export function AwardsSection() {
 export function SkillsSection() {
   return (
     <div className="mt-14">
-      <SectionHeading title="Professional Skills & Expertise" variant="secondary" />
+      <SectionHeading title="Professional Skills & Expertise" variant="secondary" as="h3" />
 
       <div className="mt-6 grid gap-x-16 gap-y-9 md:grid-cols-2">
         {skills.map((group) => (
           <div key={group.title}>
-            <h3 className="accent-heading text-[1.06rem] font-semibold leading-[1.4] text-body">
+            <h4 className="accent-heading text-[1.06rem] font-semibold leading-[1.4] text-body">
               {group.title}
-            </h3>
+            </h4>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-[0.9375rem] font-light leading-[1.6] text-body marker:text-body">
               {group.items.map((item) => (
                 <li key={item}>{item}</li>

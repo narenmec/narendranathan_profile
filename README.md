@@ -25,7 +25,12 @@ portfolio-dr-narendranathan/
 ├─ public/                  # Static assets
 │   ├─ favicon.svg
 │   ├─ Dr_Narendranathan_SK_Resume.pdf  # Multi-page downloadable résumé
-│   └─ narendranathan-portrait.jpg   # Optimized portrait (866×1236)
+│   ├─ narendranathan-portrait.jpg      # Optimized portrait (866×1236), fallback + schema image
+│   ├─ narendranathan-portrait.webp     # WebP portrait (866×1236) + 480w / 720w variants
+│   ├─ og-image.jpg                     # 1200×630 social sharing image (Open Graph / X)
+│   ├─ robots.txt                       # Crawl policy + sitemap reference
+│   ├─ sitemap.xml                      # Canonical homepage sitemap (with image entry)
+│   └─ fonts/                           # Self-hosted Sora variable woff2 (latin + latin-ext) + OFL.txt
 │
 ├─ api/
 │  └─ enquiry.ts            # Vercel Function: validates + emails enquiries via Resend (no storage)
@@ -66,6 +71,10 @@ portfolio-dr-narendranathan/
 │  ├─ components/ui/             # Reusable UI primitives (SectionHeading, etc.)
 │  └─ index.css                  # Tailwind v4 base + design tokens + component styles
 │
+├─ scripts/
+│  ├─ prerender.mjs          # Injects the SSR-rendered app into dist/index.html
+│  ├─ validate-seo.mjs       # Zero-dependency SEO checks run at the end of every build
+│  └─ og-image.html          # 1200×630 source for public/og-image.jpg
 ├─ index.html                    # HTML template with SEO/OG/JSON-LD
 ├─ .env.example                  # Enquiry form env vars template (never commit real keys)
 ├─ package.json
@@ -121,25 +130,32 @@ npm run build
 - `index.html` — **prerendered** HTML (all section content is in the HTML source for crawlers) with SEO metadata, canonical URL, Open Graph / Twitter tags, and JSON-LD (`WebSite`, `ProfilePage`, `Person`)
 - `assets/index-CSS-HASH.css` — optimized critical CSS (~41 kB, 8.6 kB gzipped)
 - `assets/index-JS-HASH.js` — optimized bundle (~283 kB, 85 kB gzipped)
-- `robots.txt`, `sitemap.xml`, `og-cover.png` (1200×630 social share image), portrait, favicon, résumé PDF
+- `robots.txt`, `sitemap.xml`, `og-image.jpg` (1200×630 social share image), portrait (`jpg` + `webp` variants), favicon, résumé PDF
 
-**Build pipeline:** `tsc -b` → client build (`vite build`) → SSR bundle (`vite build --ssr src/entry-server.tsx --outDir .ssr`) → `scripts/prerender.mjs` injects the rendered React markup into `dist/index.html` and removes `.ssr/`. The client hydrates the prerendered markup (`hydrateRoot`) instead of re-rendering from scratch.
+**Build pipeline:** `tsc -b` → client build (`vite build`) → SSR bundle (`vite build --ssr src/entry-server.tsx --outDir .ssr`) → `scripts/prerender.mjs` injects the rendered React markup into `dist/index.html` and removes `.ssr/` → `scripts/validate-seo.mjs` fails the build if any SEO requirement regresses. The client hydrates the prerendered markup (`hydrateRoot`) instead of re-rendering from scratch.
 
-**Build succeeds when:** `npm run build` completes with no errors and prints `Prerendered … characters into dist/index.html`.
+**Build succeeds when:** `npm run build` completes with no errors, prints `Prerendered … characters into dist/index.html`, and ends with every SEO check marked `PASS`.
 
 ### SEO & Crawlability
 
-- **Canonical / indexing:** `<link rel="canonical">`, `robots` meta (`index, follow, max-image-preview:large`), `public/robots.txt`, `public/sitemap.xml`.
-- **Social previews:** Open Graph (`og:*`, 1200×630 `public/og-cover.png` at `https://narendranathan.vercel.app/og-cover.png`) and Twitter `summary_large_image` tags. Regenerate the cover after branding changes with headless Chrome:
+- **Title:** `Dr. Narendranathan S K | Academic Leader | Controller of Examinations`
+- **Description:** official positioning line covering Controller of Examinations, Academic Leader, Researcher, Digital Transformation Specialist, Agni College of Technology, Chennai.
+- **Canonical / indexing:** `<link rel="canonical" href="https://narendranathan.vercel.app/">`, `robots` meta (`index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1`), `public/robots.txt` (allow all + sitemap), `public/sitemap.xml` (single canonical homepage with portrait image entry). No `noindex` anywhere.
+- **Social previews:** Open Graph `profile` + Twitter `summary_large_image`, sharing `https://narendranathan.vercel.app/og-image.jpg` (1200×630 JPEG, 88 kB) with alt text. Regenerate after branding changes:
   ```bash
   chrome --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
-    --window-size=1200,630 --screenshot="public/og-cover.png" \
-    "file:///absolute/path/to/scripts/og-cover.html"
+    --window-size=1200,630 --screenshot="og-image-raw.png" \
+    "file:///absolute/path/to/scripts/og-image.html"
+  ffmpeg -y -i og-image-raw.png -vf "format=yuvj420p" -q:v 2 public/og-image.jpg
   ```
-- **Structured data:** JSON-LD `@graph` with `WebSite`, `ProfilePage`, and `Person` (job title, employer, alumni, credentials, contact, LinkedIn `sameAs`, `knowsAbout`).
-- **Prerendering:** all 10 sections are present in the raw HTML response (no JS required for crawlers); the SPA hydrates on load.
-- **Content:** single `<h1>` (name), `<h2>` per section, descriptive portrait `alt`, semantic `<header>`, `<main>`, `<nav>`, `<footer>` landmarks.
-- **After deploying:** submit `https://narendranathan.vercel.app/sitemap.xml` in Google Search Console and check the URL in the Rich Results Test / LinkedIn Post Inspector.
+- **Structured data:** one JSON-LD `@graph` with `WebSite`, `ProfilePage` and `Person` (`name`, `alternateName` variants, `url`, `image`, `jobTitle`, `description`, `worksFor`, `alumniOf`, `hasCredential`, `email`, `telephone`, `address`, `sameAs` → verified LinkedIn profile only, `knowsAbout`, `award`). Only verified facts already visible on the page are included.
+- **Prerendering:** all sections are present in the raw HTML response before JavaScript runs; the SPA hydrates on load.
+- **Headings & semantics:** one `<h1>` (full name); `<h2>` per section; `<h3>` for named subsections; `<h4>` for cards inside subsections; semantic `<header>`, `<nav>`, `<main>`, `<footer>` landmarks.
+- **Images:** portrait uses a responsive `<picture>` (WebP 480w/720w/866w) with the JPEG fallback, explicit `width`/`height`, `fetchPriority="high"`, a preload in `index.html`, and descriptive alt text. Decorative icons are `aria-hidden`.
+- **Fonts:** Sora (variable, weights 300–700) is self-hosted from `public/fonts/` (latin + latin-ext, 34 kB + 15 kB woff2) and preloaded, so there are no third-party Google Fonts requests blocking the first render. OFL license is included at `public/fonts/OFL.txt`.
+- **Performance notes:** no external runtime scripts, icons are tree-shaken via `lucide-react`, portrait is served from ~18–63 kB WebP variants, CSS is ~48 kB (~9.5 kB gzip) and JS ~294 kB (~88 kB gzip).
+- **Internal links:** project cards expose the project name to assistive tech and search engines via visually hidden text (`.sr-only`); project links keep `target="_blank"` + `rel="noopener noreferrer"`.
+- **After deploying:** submit `https://narendranathan.vercel.app/sitemap.xml` in Google Search Console and run the URL through the Rich Results Test / Schema Validator / PageSpeed Insights. Automated local checks: `npm run validate:seo` (also runs inside `npm run build`).
 
 ### Résumé PDF
 
@@ -240,10 +256,10 @@ npm run build
 | Script | Description |
 |--------|-------------|
 | `npm run dev` | Start development server at http://127.0.0.1:5173/ (includes `/api/enquiry` middleware) |
-| `npm run build` | Production build (`tsc -b && vite build`), SSR prerender into `dist/index.html` |
+| `npm run build` | Production build (`tsc -b`), SSR prerender into `dist/index.html`, then SEO validation |
+| `npm run validate:seo` | Validate the prerendered `dist/` output (metadata, JSON-LD, sitemap, robots, images, headings) |
 | `npm test` | Run Vitest unit tests (`tests/*.test.ts`) |
 | `npm run preview` | Serve the production build locally (static only — no `/api` function) |
-| `npm run lint` | Run TypeScript/lint check (configured in project) |
 
 ## 8. Project Architecture
 
@@ -379,7 +395,7 @@ The page uses a warm, layered SaaS-style visual language built from reusable pri
 9. **ProjectPortfolio** — 10 project cards in two-column layout with icons, descriptions, "View Application / View Project" links (all original URLs from reference)
 10. **WhyWellSuitied** — 6 visually distinguished cards (Precision in Examinations, Institutional Leadership, Accreditation Knowledge, Digital Systems Expertise, Large-Scale Examination Management, Distinctive Professional Blend)
 11. **ContactSection** — "Let's Connect" heading + email `mailto:sknarengopi@gmail.com`, phone `tel:+917200274636`, LinkedIn `https://www.linkedin.com/in/drnarendranathansk/`, location Chennai, Tamil Nadu, "Contact Me" / "Call Now" buttons + **Send an Enquiry** form (collapsible: opens on clicking the heading, auto-hides after successful submit, emails directly, stores nothing)
-12. **Footer** — `Dr. Narendranathan S K | Controller of Examinations | Academic Leader | Digital Transformation Specialist`
+12. **Footer** — `Dr. Narendranathan S K | Controller of Examinations | Academic Leader | Researcher | Digital Transformation Specialist`
 
 ## 11. Responsive Breakpoints
 
@@ -441,7 +457,7 @@ All external links include `target="_blank"` and `rel="noopener noreferrer"` for
 | Item | Note |
 |------|------|
 | **Background** | Warm ambient radial gradients plus translucent section tints; no external texture image is used |
-| **Portrait asset** | `public/narendranathan-portrait.jpg` (866×1236, 138 KB) is the optimized asset; the original `narendranathan-portrait.png` (1.9 MB) has been removed |
+| **Portrait asset** | `public/narendranathan-portrait.jpg` (866×1236, 138 KB) is the schema / fallback / Open-Graph portrait; the hero uses responsive WebP variants (`-480.webp` 18 KB, `-720.webp` 40 KB, `.webp` 63 KB). The original `narendranathan-portrait.png` (1.9 MB) has been removed |
 | **Section heights** | Minor 1–2px differences from reference (e.g., research 991px vs 989px reference) are within visual tolerance; full screenshot QA performed at 1440/1366/390/360 |
 | **Timeline column alignment** | Left-column items right-aligned to match reference positions; mobile stacks as single line |
 | **Why cards** | Pink icon tiles used instead of plain icons as per project requirements, while preserving the two-column layout |

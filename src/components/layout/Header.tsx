@@ -78,15 +78,15 @@ export function Header() {
         <a
           href="#home"
           className="group flex min-w-0 items-center gap-2.5"
-          aria-label={`${profile.name} — back to top`}
           onClick={() => setOpen(false)}
         >
           <span className="grid size-9 shrink-0 place-items-center rounded-[8px] bg-[linear-gradient(150deg,#e8303f_0%,#c41426_100%)] text-[0.82rem] font-semibold tracking-tight text-white shadow-[0_6px_14px_-8px_rgba(182,17,34,0.7),inset_0_1px_0_rgba(255,255,255,0.3)] transition-transform duration-200 group-hover:scale-[1.04]">
             SKN
           </span>
           <span className="truncate text-[0.95rem] font-semibold tracking-[-0.01em] text-ink">
-            Dr. Narendranathan S K
+            {profile.name}
           </span>
+          <span className="sr-only"> — back to top</span>
         </a>
 
         <nav

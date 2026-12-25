@@ -24,7 +24,7 @@ export function ResearchStatistics() {
 export function GrantsSection() {
   return (
     <div className="mt-[22px]">
-      <SectionHeading title="Research Grants & Funding" variant="secondary" />
+      <SectionHeading title="Research Grants & Funding" variant="secondary" as="h3" />
 
       <div className="mt-[23px] grid gap-[15px] lg:grid-cols-2">
         {grants.map((grant) => (
@@ -32,9 +32,9 @@ export function GrantsSection() {
             key={grant.title}
             className="surface-card surface-card-accent px-[19px] py-[18px]"
           >
-            <h3 className="text-[1.23rem] font-semibold leading-[1.3] text-body">
+            <h4 className="text-[1.23rem] font-semibold leading-[1.3] text-body">
               {grant.title}
-            </h3>
+            </h4>
             <p className="body-text mt-1.5">
               <span className="rounded-[2px] bg-blush px-[0.75px] text-body">{grant.amount}</span>{' '}
               {grant.rest}
@@ -49,14 +49,14 @@ export function GrantsSection() {
 export function PublicationsSection() {
   return (
     <div className="mt-[22px]">
-      <SectionHeading title="Recent Key Publications" variant="secondary" />
+      <SectionHeading title="Recent Key Publications" variant="secondary" as="h3" />
 
       <div className="mt-[38px] grid gap-x-16 gap-y-8 pb-1.5 lg:grid-cols-2">
         {publications.map((group) => (
           <div key={group.category}>
-            <h3 className="accent-heading text-[1.23rem] font-semibold leading-[1.25] text-body">
+            <h4 className="accent-heading text-[1.23rem] font-semibold leading-[1.25] text-body">
               {group.category}
-            </h3>
+            </h4>
             <ul className="mt-[14px] list-disc space-y-[5px] pl-5 text-[0.9375rem] font-light leading-[1.6] text-body marker:text-body">
               {group.papers.map((paper) => (
                 <li key={paper}>{paper}</li>

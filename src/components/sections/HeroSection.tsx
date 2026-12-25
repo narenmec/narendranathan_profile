@@ -85,14 +85,21 @@ export function HeroSection() {
               className="pointer-events-none absolute -bottom-5 -right-5 size-32 rounded-full bg-[radial-gradient(closest-side,rgba(249,210,214,0.7),transparent_100%)] blur-xl"
               aria-hidden="true"
             />
-            <img
-              src={profile.portrait}
-              alt={`${profile.name}, Controller of Examinations at Agni College of Technology (Autonomous), Chennai`}
-              width={866}
-              height={1236}
-              fetchPriority="high"
-              className="relative aspect-[4/5] w-full rounded-[10px] object-cover object-top shadow-[0_28px_60px_-32px_rgba(97,25,37,0.5)] ring-1 ring-white/70 lg:absolute lg:inset-0 lg:aspect-auto lg:h-full lg:w-full"
-            />
+            <picture className="contents">
+              <source
+                type="image/webp"
+                srcSet="/narendranathan-portrait-480.webp 480w, /narendranathan-portrait-720.webp 720w, /narendranathan-portrait.webp 866w"
+                sizes="(min-width: 1024px) 360px, 300px"
+              />
+              <img
+                src={profile.portrait}
+                alt={`${profile.name}, Controller of Examinations at Agni College of Technology (Autonomous), Chennai`}
+                width={866}
+                height={1236}
+                fetchPriority="high"
+                className="relative aspect-[4/5] w-full rounded-[10px] object-cover object-top shadow-[0_28px_60px_-32px_rgba(97,25,37,0.5)] ring-1 ring-white/70 lg:absolute lg:inset-0 lg:aspect-auto lg:h-full lg:w-full"
+              />
+            </picture>
           </div>
         </div>
 

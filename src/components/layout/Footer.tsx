@@ -19,16 +19,15 @@ export function Footer() {
               </span>
             </a>
             <p className="mt-4 max-w-[420px] text-[0.875rem] font-light leading-[1.7] text-white/60">
-              Controller of Examinations | Academic Leader | Digital
-              Transformation Specialist.
+              {profile.designation}.
             </p>
-            <p className="mt-2 max-w-[420px] text-[0.8rem] font-light leading-[1.7] text-white/40">
+            <p className="mt-2 max-w-[420px] text-[0.8rem] font-light leading-[1.7] text-white/60">
               M.E., MBA, Ph.D. in Mechanical Engineering · Chennai, Tamil Nadu
             </p>
           </div>
 
           <nav aria-label="Footer navigation">
-            <h2 className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-white/40">
+            <h2 className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-white/60">
               Explore
             </h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 sm:grid-cols-3 lg:grid-cols-2">
@@ -46,7 +45,7 @@ export function Footer() {
           </nav>
 
           <div>
-            <h2 className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-white/40">
+            <h2 className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-white/60">
               Contact
             </h2>
             <ul className="mt-4 space-y-3 text-[0.875rem] font-light">
@@ -77,7 +76,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[0.78rem] font-light text-white/40">
+          <p className="text-[0.78rem] font-light text-white/60">
             © {year} Dr. Narendranathan S K. All rights reserved.
           </p>
 

@@ -212,3 +212,31 @@ PROJECT CLOSED: 2026-11-12
     - Local check: GET /api/enquiry -> 405 JSON + Allow: POST; invalid POST -> 400 JSON
     - Action required: redeploy the full project (including api/) on Vercel, with env vars
       RESEND_API_KEY (new key) and ENQUIRY_TO_EMAIL=sknarengopi@gmail.com set in Vercel
+
+17. MASTER SEO & PERSONAL BRAND PASS (2026-12-25)
+    - Full report: docs/seo/AUDIT-AND-IMPLEMENTATION-REPORT.md
+    - index.html: title -> "Dr. Narendranathan S K | Academic Leader | Controller of
+      Examinations"; supplied meta description; removed legacy keywords meta; OG/Twitter
+      updated to /og-image.jpg (1200x630); font + LCP portrait preloads; removed Google Fonts
+    - JSON-LD @graph: WebSite + ProfilePage + Person with alternateName, plain email,
+      mainEntityOfPage, credentials recognised by Anna University, address, 14 knowsAbout
+      topics, 3 awards, LinkedIn-only sameAs (no invented profiles)
+    - New: public/og-image.jpg (from scripts/og-image.html via Chrome + ffmpeg),
+      scripts/validate-seo.mjs (64 checks, now part of npm run build + npm run validate:seo),
+      WebP portrait variants (480w 18 KB / 720w 40 KB / 866w 63 KB),
+      self-hosted Sora woff2 (latin 34 KB + latin-ext 15 KB + OFL.txt)
+    - Removed: public/og-cover.png, scripts/og-cover.html, meta keywords; no dependency changes
+    - Content: designation now includes "Researcher" (hero + footer); stronger intro and
+      summary lead naming Agni College of Technology, Chennai; no factual meaning changed
+    - Headings: subsection titles -> h3, cards inside them -> h4; one h1; SectionHeading
+      now accepts h3/h4
+    - Links/images/a11y: sr-only project names in project anchors; logo and LinkedIn
+      accessible-name mismatches fixed; footer muted text contrast raised to white/60
+    - sitemap.xml: lastmod 2026-12-25, added image:caption; robots.txt unchanged
+    - Verified in a local-disk build copy (Google Drive H: cannot host a working node_modules;
+      npm ci there produced zero-byte files): npm test 32/32; npm run build passes and
+      prerenders 80,541 chars; 64/64 SEO checks; CDP 1440/390/360 no overflow + 0 console
+      errors + mobile menu works; Lighthouse mobile 98/100/100/100 (LCP 2.2s, CLS 0),
+      desktop 100/100/100/100; dist/ copied back to the project
+    - NOT yet live: next Vercel production deploy required; GSC sitemap submission, URL
+      inspection and external PSI/Rich Results checks need manual action after deploy

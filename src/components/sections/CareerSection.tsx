@@ -109,7 +109,7 @@ export function CareerTimeline() {
 export function EducationCards() {
   return (
     <div className="mt-10">
-      <SectionHeading title="Educational Credentials" variant="secondary" />
+      <SectionHeading title="Educational Credentials" variant="secondary" as="h3" />
 
       <div className="mt-5 grid gap-[15px] sm:grid-cols-2">
         {education.map((item) => (
@@ -117,9 +117,9 @@ export function EducationCards() {
             key={item.degree}
             className="surface-card px-5 py-[18px]"
           >
-            <h3 className="text-[1.23rem] font-semibold leading-[1.3] text-body">
+            <h4 className="text-[1.23rem] font-semibold leading-[1.3] text-body">
               {item.degree}
-            </h3>
+            </h4>
             <p className="mt-1.5 text-[0.9375rem] font-semibold leading-[1.6] text-body">
               {item.university}
             </p>

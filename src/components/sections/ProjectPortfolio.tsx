@@ -61,9 +61,9 @@ export function ProjectPortfolio() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-link mt-3 inline-flex items-center gap-1 text-[0.9375rem]"
-                    aria-label={`${project.linkLabel}: ${project.title} (opens in a new tab)`}
                   >
                     {project.linkLabel}
+                    <span className="sr-only">: {project.title}</span>
                     <ArrowUpRight size={14} aria-hidden="true" />
                   </a>
                 </div>
